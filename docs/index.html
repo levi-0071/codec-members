@@ -28,6 +28,9 @@ h1.t{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;margin:0
 .rock .land{height:130px;background:linear-gradient(#26262b,#111);clip-path:polygon(0 30%,8% 20%,22% 28%,40% 12%,60% 26%,78% 14%,92% 24%,100% 30%,92% 55%,80% 70%,68% 86%,54% 100%,44% 84%,30% 76%,16% 62%,6% 50%)}
 .glass{position:relative;z-index:2;display:flex;gap:22px;align-items:center;padding:20px 26px;border:1px solid #ffffff26;border-radius:18px;background:linear-gradient(135deg,#ffffff1f,#ffffff08);backdrop-filter:blur(10px);transform:perspective(700px) rotateY(-4deg) rotateX(4deg);font-size:14px;color:#fff}
 .glass div{min-width:0}.glass small{display:block}.glass b{font-size:17px;font-weight:600}.glass .sep{width:1px;align-self:stretch;background:#fff3}.glass .ic{font-size:30px}
+.info{max-width:900px;margin:0 auto;padding:90px 18px 60px;scroll-margin-top:60px}.info .pc{cursor:default}.info .pc:hover{transform:none;border-color:var(--bd)}.info .pc small{display:block;margin-top:6px}
+.connect{text-align:center;margin-top:70px;padding:40px 18px;border:1px solid var(--bd);border-radius:22px;background:var(--card)}.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.sw{display:inline-flex;align-items:center;gap:10px}.sw input{display:none}.tg{width:42px;height:24px;border-radius:99px;background:var(--h1);position:relative;transition:.2s}.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+.tg{background:#fff}.sw input:checked+.tg::after{left:21px;background:#000}
 @keyframes fl{50%{transform:translateY(-14px)}}
 .logo3d{position:absolute;right:5vw;top:30%;width:min(40vw,520px);filter:drop-shadow(0 0 30px #fff2);animation:fl 9s ease-in-out infinite;pointer-events:none}
 .scroll{position:absolute;left:50%;bottom:26px;translate:-50% 0;width:34px;height:52px;border:1px solid #fff9;border-radius:12px;display:grid;place-items:center;text-decoration:none;font-size:14px;background:#000}
@@ -66,7 +69,7 @@ dialog{width:min(640px,94vw);border:1px solid var(--bd);border-radius:20px;backg
 </style></head><body>
 <header><a class="logo" href="#/">CoDeC</a>
 <nav id="nav"><a href="#/" data-r="">Home</a><a href="#/leaderboard" data-r="leaderboard">Leaderboard</a><a href="#/contests" data-r="contests">Contests</a><a href="#/profiles" data-r="profiles">Profiles</a><a href="#/about" data-r="about">About</a></nav>
-<a class="pill" href="https://github.com/levi-0071/codec-members" target="_blank" rel="noopener">Join Us →</a><button class="burger" onclick="nav.classList.toggle('open')">☰</button></header>
+<a class="pill" href="https://chat.whatsapp.com/F1tvFSfnN5W3qKbzyorM5b" target="_blank" rel="noopener">Join Us →</a><button class="burger" onclick="nav.classList.toggle('open')">☰</button></header>
 <main id="app"></main>
 <dialog id="dlg"><button class="x" onclick="dlg.close()">×</button><div id="dbody"></div></dialog>
 <script>
@@ -86,15 +89,25 @@ function home(){
   const up=(D.contests?.upcoming||[])[0];
   return `<section class="hero">
   <div class="rock"><div class="glass" style="margin-bottom:-30px">
-    <span class="ic">🏆</span><div><small>Leaderboard</small><b>#1 ${top?esc(top.m.name.split(' ')[0])+' · '+top.t+' solved':'–'}</b></div>
-    <span class="sep"></span><span class="ic">📅</span><div><small>Upcoming Contest</small><b>${up?esc(up.name.length>24?up.name.slice(0,24)+'…':up.name):'None'}</b><small>${up?new Date(up.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):''}</small></div></div>
+    <span class="ic">📅</span><div><small>Upcoming Contest</small><b>${up?esc(up.name.length>24?up.name.slice(0,24)+'…':up.name):'None'}</b><small>${up?new Date(up.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):''}</small></div></div>
     <div class="land"></div></div>
   <svg class="logo3d" viewBox="0 0 400 300" fill="none"><ellipse cx="200" cy="170" rx="165" ry="62" transform="rotate(-22 200 170)" stroke="#fff" stroke-width="5" stroke-dasharray="330 400"/><ellipse cx="200" cy="170" rx="190" ry="80" transform="rotate(-22 200 170)" stroke="#ffffff22"/>
   <path d="M135 105 70 160l65 55 20-18-45-37 45-37zM265 105l65 55-65 55-20-18 45-37-45-37zM215 80 175 240h25l40-160z" fill="#ddd"/><path d="M345 70l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#fff"/></svg>
   <h1>CoDeC</h1><p class="tag">CoDeC isn’t just a coding club.<br>It’s a club of <b>problem solvers.</b></p>
   <div class="rule"></div><div class="cc">CODE &nbsp;•&nbsp; COMPETE &nbsp;•&nbsp; COLLABORATE</div>
   <div><a class="pill solid" href="#/leaderboard">Explore More →</a></div>
-  <a class="scroll" href="#/leaderboard">↓</a></section>`;
+  <a class="scroll" href="#info">↓</a></section>
+  <section class="info" id="info"><h2>Why competitive coding?</h2><p class="sub">Coding is more than syntax — it's how you think.</p>
+  <div class="grid3"><div class="pc"><b>🧩 Problem solving</b><small>Break big problems into small, solvable pieces and build logic that scales.</small></div>
+  <div class="pc"><b>⚡ Data structures & algorithms</b><small>Arrays, graphs, DP and more — the toolkit behind every efficient program.</small></div>
+  <div class="pc"><b>🏁 Contests</b><small>Codeforces, LeetCode and CodeChef rounds train speed, accuracy and calm under pressure.</small></div>
+  <div class="pc"><b>🤝 Collaboration</b><small>Learn with peers, share solutions, and grow together as a community.</small></div>
+  <div class="pc"><b>💼 Career edge</b><small>Strong fundamentals open doors to top internships and placements.</small></div>
+  <div class="pc"><b>🔁 Consistency</b><small>A problem a day beats a marathon once a month. Build the streak.</small></div></div>
+  <div class="connect"><h2>Join the community</h2><p class="sub">Follow CoDeC and stay in the loop.</p>
+  <div class="links"><a class="pill solid" href="https://chat.whatsapp.com/F1tvFSfnN5W3qKbzyorM5b" target="_blank" rel="noopener">WhatsApp Community</a>
+  <a class="pill" href="https://www.instagram.com/codecmitwpu/" target="_blank" rel="noopener">Instagram</a>
+  <a class="pill" href="https://www.linkedin.com/company/codecofficial/posts/?feedView=all" target="_blank" rel="noopener">LinkedIn</a></div></div></section>`;
 }
 
 /* LEADERBOARD */
@@ -105,7 +118,7 @@ const chip=(p,d)=>`<span class="chip">${LBL[p]} <b>${d.solved??'–'}</b>${d.rat
 const lbPage=()=>`<div class="page"><h1 class="t">Leaderboard</h1><p class="sub">Ranked by problems solved or rating across Codeforces, LeetCode and CodeChef.</p>
   <div class="bar"><div class="seg" id="sort"><button data-s="solved">Problems solved</button><button data-s="rating">Rating</button></div>
   <div class="seg" id="plat"><button data-p="all">All</button><button data-p="cf">Codeforces</button><button data-p="lc">LeetCode</button><button data-p="cc">CodeChef</button></div>
-  <label><input type="checkbox" id="old" ${S.old?'checked':''}> Show old members</label></div><ul class="l" id="list"></ul></div>`;
+  <label class="sw"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label></div><ul class="l" id="list"></ul></div>`;
 function lbInit(){
   const draw=()=>{
     $('[data-p=all]').hidden=S.sort==='rating';if(S.sort==='rating'&&S.plat==='all')S.plat='cf';
