@@ -26,15 +26,16 @@ dialog::backdrop{background:#0008}.x{float:right;font-size:20px;padding:0 8px}
 .heat{overflow-x:auto;padding-bottom:6px}.grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);gap:3px;width:max-content}
 .c{width:12px;height:12px;border-radius:3px;background:var(--h0)}.l1{background:var(--h1)}.l2{background:var(--h2)}.l3{background:var(--h3)}.l4{background:var(--h4)}
 .leg{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mu);margin-top:6px}.err{color:#d97706;font-size:12px}
-</style></head><body><main>
+h3{font-size:15px;margin:18px 0 8px}a{color:var(--ac)}</style></head><body><main>
 <h1>Codec Leaderboard</h1>
 <div class="sub" id="upd">Loading…</div>
-<div class="bar">
+<div class="seg" id="nav" style="width:max-content;margin-bottom:12px"><button data-v="lb" class="on">Leaderboard</button><button data-v="ct">Contests</button></div>
+<div id="lbv"><div class="bar">
   <div class="seg" id="sort"><button data-s="solved" class="on">Problems solved</button><button data-s="rating">Rating</button></div>
   <div class="seg" id="plat"><button data-p="all" class="on">All</button><button data-p="cf">Codeforces</button><button data-p="lc">LeetCode</button><button data-p="cc">CodeChef</button></div>
   <label><input type="checkbox" id="old"> Show old members</label>
 </div>
-<ul id="list"></ul>
+<ul id="list"></ul></div><div id="ctv" hidden></div>
 <dialog id="dlg"><button class="x" onclick="dlg.close()">×</button><div id="dbody"></div></dialog>
 </main>
 <script>
@@ -84,6 +85,25 @@ function openM(i){
     $('#tabs').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;draw()}};
   };
   draw();dlg.showModal();
+}
+const fmt=t=>new Date(t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
+const dur=m=>m>=60?+(m/60).toFixed(1)+'h':m+'m';
+const cl=c=>D.members.filter(m=>m.data[c.p]?.contests?.[c.id]?.att).length;
+function renderC(){
+  const C=D.contests||{upcoming:[],past:[]},li=(c,i,k,sub)=>`<li data-${k}="${i}"><span class="rk"><span class="chip">${LBL[c.p]}</span></span><span class="nm">${esc(c.name)}<small>${sub}</small></span></li>`;
+  $('#ctv').innerHTML=`<h3>Upcoming contests</h3><ul>${C.upcoming.map((c,i)=>li(c,i,'u',`${fmt(c.start)} · ${dur(c.dur)}${c.start<Date.now()?' · LIVE NOW':''}`)).join('')||'<p class="mu" style="padding:14px">None found.</p>'}</ul>
+  <h3>Recent contests <span class="mu" style="font-weight:400">— tap for leaderboard</span></h3><ul>${C.past.map((c,i)=>li(c,i,'c',`${fmt(c.start)} · ${cl(c)} of ${D.members.filter(m=>m.handles[c.p]).length} members attempted`)).join('')||'<p class="mu" style="padding:14px">None found.</p>'}</ul>`;
+}
+$('#ctv').onclick=e=>{const l=e.target.closest('li');if(!l)return;const C=D.contests;
+  if(l.dataset.u!=null)window.open(C.upcoming[+l.dataset.u].url,'_blank','noopener');else if(l.dataset.c!=null)openC(C.past[+l.dataset.c])};
+$('#nav').onclick=e=>{const v=e.target.dataset.v;if(!v)return;setOn('#nav','v',v);$('#lbv').hidden=v!=='lb';$('#ctv').hidden=v!=='ct';if(v==='ct')renderC()};
+function openC(c){
+  const rows=D.members.filter(m=>m.handles[c.p]&&(S.old||m.group==='current')).map(m=>({m,r:m.data[c.p]?.contests?.[c.id],bad:!m.data[c.p]}))
+   .sort((a,b)=>(!!b.r-!!a.r)||((b.r?.solved??-1)-(a.r?.solved??-1))||((a.r?.rank??1e9)-(b.r?.rank??1e9)));
+  $('#dbody').innerHTML=`<h2 style="margin:0">${esc(c.name)}</h2><div class="mu" style="font-size:13px">${NAME[c.p]} · ${fmt(c.start)} · <a href="${c.url}" target="_blank" rel="noopener">Open contest ↗</a></div>
+  <ul style="margin-top:12px">${rows.map((x,k)=>`<li style="cursor:default"><span class="rk">${x.r?k+1:'–'}</span><span class="nm">${esc(x.m.name)}<small>${x.r?'Attempted'+(x.r.rank?` · rank ${x.r.rank}`:''):x.bad?'Data unavailable':'Did not attempt'}</small></span><b class="v">${x.r?(x.r.solved==null?'✓':x.r.solved+(x.r.total?'/'+x.r.total:'')):'–'}</b></li>`).join('')}</ul>
+  <div class="mu" style="font-size:12px;margin-top:8px">${c.p==='cc'?'CodeChef only shows who took part in rated contests, so ✓ means attempted (problems solved not available).':'Right column = problems solved in the contest.'} Only members with a '+NAME[c.p]+' handle are listed.</div>`.replace("'+NAME[c.p]+'",NAME[c.p]);
+  dlg.showModal();
 }
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;
   $('#upd').textContent='Last updated '+new Date(d.updated).toLocaleString();render()})
