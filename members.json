@@ -7,7 +7,7 @@
       "cc": "chiccoderr",
       "lc": "chiccoderr"
     },
-    "designation": "President",
+    "designation": "President ",
     "nameTag": "gold"
   },
   {
@@ -18,7 +18,7 @@
       "cc": "v_coder_25",
       "lc": "Visheshhhhhh"
     },
-    "designation": "Vice President",
+    "designation": "Vice President ",
     "nameTag": "gold"
   },
   {
@@ -244,9 +244,10 @@
     "group": "old",
     "handles": {
       "cf": "atharva._21",
+      "cc": "atharva_2105",
       "lc": "WXXyDbkIPy"
     },
-    "designation": "Chief Advisor"
+    "designation": "Chief Advisor "
   },
   {
     "name": "Abhinandan Singh",
@@ -256,7 +257,7 @@
       "cc": "ladaka_tayaara",
       "lc": "ladaka_tayaara"
     },
-    "designation": "Chief Advisor"
+    "designation": "Chief Advisor "
   },
   {
     "name": "Lohitaksh",
@@ -264,7 +265,7 @@
     "handles": {
       "cf": "lohitakshb"
     },
-    "designation": "Community manager"
+    "designation": "Community manager "
   },
   {
     "name": "Harshvardhan Rathod",
@@ -274,7 +275,7 @@
       "cc": "happiocrz_007",
       "lc": "HarshvardhanRathod"
     },
-    "designation": "Community manager"
+    "designation": "Community manager "
   },
   {
     "name": "Rugved Dusane",
@@ -284,6 +285,6 @@
       "cc": "levi_003",
       "lc": "levi-007"
     },
-    "designation": "Technical Head"
+    "designation": "Technical Head "
   }
 ]
