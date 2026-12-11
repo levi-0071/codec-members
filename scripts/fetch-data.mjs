@@ -16,12 +16,18 @@ async function cf(h, ids = []) {
   const info = (await (await get(`https://codeforces.com/api/user.info?handles=${u}`)).json()).result[0];
   await sleep(500);
   const subs = (await (await get(`https://codeforces.com/api/user.status?handle=${u}`)).json()).result;
-  const first = {};
+  const first = {}, prate = {};
   for (const s of subs) {
     if (s.verdict !== 'OK') continue;
     const k = `${s.problem.contestId}${s.problem.index}`;
+    prate[k] = s.problem.rating || 0;
     if (!first[k] || s.creationTimeSeconds < first[k]) first[k] = s.creationTimeSeconds;
   }
+  const rb = {}; // solved problems per difficulty rating (0 = unrated)
+  for (const k of Object.keys(first)) rb[prate[k]] = (rb[prate[k]] || 0) + 1;
+  await sleep(500);
+  let contestCount = null; // rated contests taken part in
+  try { contestCount = (await (await get(`https://codeforces.com/api/user.rating?handle=${u}`)).json()).result.length; } catch {}
   const days = {};
   for (const t of Object.values(first)) days[day(t)] = (days[day(t)] || 0) + 1;
   const contests = {}; // contest participation = CONTESTANT submissions (virtual/practice excluded)
@@ -32,12 +38,12 @@ async function cf(h, ids = []) {
     if (s.verdict === 'OK') c.ok.add(s.problem.index);
   }
   for (const c of Object.values(contests)) { c.solved = c.ok.size; delete c.ok; }
-  return { rating: info.rating ?? null, max: info.maxRating ?? null, rank: info.rank ?? null, solved: Object.keys(first).length, days, contests };
+  return { rating: info.rating ?? null, max: info.maxRating ?? null, rank: info.rank ?? null, solved: Object.keys(first).length, days, contests, rb, contestCount };
 }
 
 // LeetCode: public GraphQL. Heatmap = accepted+other submissions per day (LeetCode's own calendar).
 async function lc(u, ids = []) {
-  const q = 'query($u:String!){matchedUser(username:$u){submitStatsGlobal{acSubmissionNum{difficulty count}} userCalendar{submissionCalendar}} userContestRanking(username:$u){rating} userContestRankingHistory(username:$u){attended problemsSolved totalProblems ranking contest{title}}}';
+  const q = 'query($u:String!){matchedUser(username:$u){submitStatsGlobal{acSubmissionNum{difficulty count}} userCalendar{submissionCalendar}} userContestRanking(username:$u){rating attendedContestsCount} userContestRankingHistory(username:$u){attended problemsSolved totalProblems ranking contest{title}}}';
   const j = await (await get('https://leetcode.com/graphql', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Referer: 'https://leetcode.com' },
@@ -52,7 +58,9 @@ async function lc(u, ids = []) {
   const contests = {};
   for (const h of j.data.userContestRankingHistory || [])
     if (h.attended && ids.includes(h.contest.title)) contests[h.contest.title] = { att: true, solved: h.problemsSolved, total: h.totalProblems, rank: h.ranking };
-  return { solved, rating: r ? Math.round(r) : null, days, contests };
+  const diff = {};
+  for (const x of m.submitStatsGlobal.acSubmissionNum) if (x.difficulty !== 'All') diff[x.difficulty] = x.count;
+  return { solved, rating: r ? Math.round(r) : null, days, contests, diff, contestCount: j.data.userContestRanking?.attendedContestsCount ?? 0 };
 }
 
 // CodeChef: no official API, so this reads the public profile page (best effort).
@@ -68,13 +76,15 @@ async function cc(u, ids = []) {
     days[`${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`] = +x.value;
   }
   if (rating == null && solved == null) throw new Error('could not parse profile (blocked?)');
+  let contestCount = null;
   const contests = {}; // CodeChef only exposes rated-contest participation + rank, not problems solved
   const ar = html.match(/all_rating\s*=\s*(\[.*?\]);/s);
+  if (ar) contestCount = JSON.parse(ar[1]).length;
   if (ar) for (const x of JSON.parse(ar[1])) {
     const id = ids.filter((i) => String(x.code).startsWith(i)).sort((a, b) => b.length - a.length)[0];
     if (id) contests[id] = { att: true, solved: null, rank: +x.rank || null };
   }
-  return { rating, solved: solved ?? 0, days, contests };
+  return { rating, solved: solved ?? 0, days, contests, contestCount };
 }
 
 async function listContests() {
