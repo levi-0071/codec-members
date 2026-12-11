@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codec Leaderboard</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#14161f;--mu:#6b7080;--bd:#e3e5ee;--ac:#4f46e5;--h0:#ebedf3;--h1:#c7d2fe;--h2:#818cf8;--h3:#4f46e5;--h4:#312e81}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1017;--card:#171a24;--tx:#e8eaf2;--mu:#8a90a4;--bd:#262a38;--ac:#818cf8;--h0:#1f2332;--h1:#2e3a6e;--h2:#4a58b8;--h3:#6c7bea;--h4:#a5b0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 14px 60px}
+h1{font-size:22px;margin:0}.mu,small,.sub{color:var(--mu)}.sub{font-size:13px;margin:2px 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:3px}
+button{font:inherit;border:0;background:none;color:var(--mu);padding:6px 12px;border-radius:7px;cursor:pointer}
+button.on{background:var(--ac);color:#fff}label{font-size:13px;color:var(--mu);margin-left:auto;cursor:pointer}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--bd);cursor:pointer}
+li:last-child{border:0}li:hover{background:var(--h0)}
+.rk{width:28px;text-align:center;font-weight:600;color:var(--mu)}.nm{flex:1;min-width:0}
+.nm i{font-size:11px;color:var(--mu);border:1px solid var(--bd);border-radius:6px;padding:0 5px;font-style:normal}
+.nm small{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}.chip{background:var(--h0);border-radius:6px;padding:1px 7px;font-size:12px}
+.v{font-size:20px;font-variant-numeric:tabular-nums}
+dialog{width:min(720px,94vw);border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);padding:18px}
+dialog::backdrop{background:#0008}.x{float:right;font-size:20px;padding:0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.st{background:var(--h0);border-radius:10px;padding:10px}.st b{font-size:20px;display:block}.st a{color:var(--ac);font-size:12px}
+.heat{overflow-x:auto;padding-bottom:6px}.grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);gap:3px;width:max-content}
+.c{width:12px;height:12px;border-radius:3px;background:var(--h0)}.l1{background:var(--h1)}.l2{background:var(--h2)}.l3{background:var(--h3)}.l4{background:var(--h4)}
+.leg{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mu);margin-top:6px}.err{color:#d97706;font-size:12px}
+</style></head><body><main>
+<h1>Codec Leaderboard</h1>
+<div class="sub" id="upd">Loading…</div>
+<div class="bar">
+  <div class="seg" id="sort"><button data-s="solved" class="on">Problems solved</button><button data-s="rating">Rating</button></div>
+  <div class="seg" id="plat"><button data-p="all" class="on">All</button><button data-p="cf">Codeforces</button><button data-p="lc">LeetCode</button><button data-p="cc">CodeChef</button></div>
+  <label><input type="checkbox" id="old"> Show old members</label>
+</div>
+<ul id="list"></ul>
+<dialog id="dlg"><button class="x" onclick="dlg.close()">×</button><div id="dbody"></div></dialog>
+</main>
+<script>
+const LBL={cf:'CF',lc:'LC',cc:'CC'},NAME={cf:'Codeforces',lc:'LeetCode',cc:'CodeChef'};
+const URLS={cf:h=>'https://codeforces.com/profile/'+h,lc:h=>'https://leetcode.com/u/'+h,cc:h=>'https://www.codechef.com/users/'+h};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D,S={sort:'solved',plat:'all',old:false};
+
+const val=m=>{const d=m.data;
+  if(S.sort==='solved'){if(S.plat==='all'){const a=Object.values(d);return a.length?a.reduce((s,x)=>s+(x.solved||0),0):null}return d[S.plat]?.solved??null}
+  return d[S.plat]?.rating??null};
+const chip=(p,d)=>`<span class="chip">${LBL[p]} <b>${d.solved??'–'}</b>${d.rating?` · ${d.rating}`:''}</span>`;
+
+function render(){
+  const rows=D.members.map((m,i)=>({m,i,v:val(m)})).filter(r=>(S.old||r.m.group==='current')&&r.v!=null).sort((a,b)=>b.v-a.v);
+  $('#list').innerHTML=rows.map((r,k)=>`<li data-i="${r.i}"><span class="rk">${['🥇','🥈','🥉'][k]||k+1}</span><span class="nm">${esc(r.m.name)} ${r.m.group==='old'?'<i>old</i>':''}<small>${Object.entries(r.m.data).map(([p,d])=>chip(p,d)).join('')}</small></span><b class="v">${r.v}</b></li>`).join('')||'<p class="mu" style="padding:16px">No data for this view.</p>';
+}
+const setOn=(sel,attr,v)=>document.querySelectorAll(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset[attr]===v));
+$('#sort').onclick=e=>{const s=e.target.dataset.s;if(!s)return;S.sort=s;
+  $('[data-p=all]').hidden=s==='rating';if(s==='rating'&&S.plat==='all')S.plat='cf';
+  setOn('#sort','s',s);setOn('#plat','p',S.plat);render()};
+$('#plat').onclick=e=>{const p=e.target.dataset.p;if(!p)return;S.plat=p;setOn('#plat','p',p);render()};
+$('#old').onchange=e=>{S.old=e.target.checked;render()};
+$('#list').onclick=e=>{const li=e.target.closest('li');if(li)openM(+li.dataset.i)};
+
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const lv=n=>n?n<2?1:n<4?2:n<7?3:4:0;
+function heat(days){
+  const t=new Date();t.setHours(0,0,0,0);const s=new Date(t);s.setDate(t.getDate()-364);s.setDate(s.getDate()-s.getDay());
+  let h='',tot=0,act=0;
+  for(const d=new Date(s);d<=t;d.setDate(d.getDate()+1)){const k=key(d),n=days[k]||0;tot+=n;if(n)act++;
+    h+=`<div class="c l${lv(n)}" title="${k}: ${n}"></div>`}
+  return {h:`<div class="heat"><div class="grid">${h}</div></div>`,tot,act};
+}
+function openM(i){
+  const m=D.members[i],ps=Object.keys(m.data);let tab='all';
+  const draw=()=>{
+    const days={};for(const p of ps)if(tab==='all'||tab===p)for(const[k,n]of Object.entries(m.data[p].days||{}))days[k]=(days[k]||0)+n;
+    const H=heat(days);
+    $('#dbody').innerHTML=`<h2 style="margin:0">${esc(m.name)}</h2>
+    <div class="stats">${ps.map(p=>{const d=m.data[p];return `<div class="st"><small>${NAME[p]}</small><b>${d.solved??'–'} solved</b>${d.rating?`Rating ${d.rating}${d.max?` (max ${d.max})`:''}`:'Unrated'}${d.rank?`<br>${esc(d.rank)}`:''}<br><a href="${URLS[p](m.handles[p])}" target="_blank" rel="noopener">Open profile ↗</a></div>`}).join('')}</div>
+    ${Object.entries(m.errors).map(([p,e])=>`<div class="err">${NAME[p]}: ${esc(e)}</div>`).join('')}
+    <div class="bar"><div class="seg" id="tabs">${['all',...ps].map(p=>`<button data-t="${p}" class="${p===tab?'on':''}">${p==='all'?'All':NAME[p]}</button>`).join('')}</div></div>
+    <div class="mu" style="font-size:13px;margin-bottom:6px">${H.tot} ${tab==='lc'?'submissions':'solved'} in the last year · ${H.act} active days</div>${H.h}
+    <div class="leg">Less <span class="c"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4"></span> More</div>
+    <div class="mu" style="font-size:12px;margin-top:8px">LeetCode's calendar counts submissions, not unique problems.</div>`;
+    $('#tabs').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;draw()}};
+  };
+  draw();dlg.showModal();
+}
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;
+  $('#upd').textContent='Last updated '+new Date(d.updated).toLocaleString();render()})
+ .catch(()=>$('#upd').textContent='No data.json yet — run: node scripts/fetch-data.mjs');
+</script></body></html>
