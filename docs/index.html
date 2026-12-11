@@ -1,111 +1,225 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Codec Leaderboard</title>
+<title>CoDeC – Code · Compete · Collaborate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--tx:#14161f;--mu:#6b7080;--bd:#e3e5ee;--ac:#4f46e5;--h0:#ebedf3;--h1:#c7d2fe;--h2:#818cf8;--h3:#4f46e5;--h4:#312e81}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1017;--card:#171a24;--tx:#e8eaf2;--mu:#8a90a4;--bd:#262a38;--ac:#818cf8;--h0:#1f2332;--h1:#2e3a6e;--h2:#4a58b8;--h3:#6c7bea;--h4:#a5b0ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:20px 14px 60px}
-h1{font-size:22px;margin:0}.mu,small,.sub{color:var(--mu)}.sub{font-size:13px;margin:2px 0 16px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
-.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:3px}
-button{font:inherit;border:0;background:none;color:var(--mu);padding:6px 12px;border-radius:7px;cursor:pointer}
-button.on{background:var(--ac);color:#fff}label{font-size:13px;color:var(--mu);margin-left:auto;cursor:pointer}
-ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
-li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--bd);cursor:pointer}
-li:last-child{border:0}li:hover{background:var(--h0)}
-.rk{width:28px;text-align:center;font-weight:600;color:var(--mu)}.nm{flex:1;min-width:0}
-.nm i{font-size:11px;color:var(--mu);border:1px solid var(--bd);border-radius:6px;padding:0 5px;font-style:normal}
-.nm small{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}.chip{background:var(--h0);border-radius:6px;padding:1px 7px;font-size:12px}
-.v{font-size:20px;font-variant-numeric:tabular-nums}
-dialog{width:min(720px,94vw);border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);padding:18px}
-dialog::backdrop{background:#0008}.x{float:right;font-size:20px;padding:0 8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
-.st{background:var(--h0);border-radius:10px;padding:10px}.st b{font-size:20px;display:block}.st a{color:var(--ac);font-size:12px}
-.heat{overflow-x:auto;padding-bottom:6px}.grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);gap:3px;width:max-content}
-.c{width:12px;height:12px;border-radius:3px;background:var(--h0)}.l1{background:var(--h1)}.l2{background:var(--h2)}.l3{background:var(--h3)}.l4{background:var(--h4)}
-.leg{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mu);margin-top:6px}.err{color:#d97706;font-size:12px}
-h3{font-size:15px;margin:18px 0 8px}a{color:var(--ac)}</style></head><body><main>
-<h1>Codec Leaderboard</h1>
-<div class="sub" id="upd">Loading…</div>
-<div class="seg" id="nav" style="width:max-content;margin-bottom:12px"><button data-v="lb" class="on">Leaderboard</button><button data-v="ct">Contests</button></div>
-<div id="lbv"><div class="bar">
-  <div class="seg" id="sort"><button data-s="solved" class="on">Problems solved</button><button data-s="rating">Rating</button></div>
-  <div class="seg" id="plat"><button data-p="all" class="on">All</button><button data-p="cf">Codeforces</button><button data-p="lc">LeetCode</button><button data-p="cc">CodeChef</button></div>
-  <label><input type="checkbox" id="old"> Show old members</label>
-</div>
-<ul id="list"></ul></div><div id="ctv" hidden></div>
+:root{--bg:#050506;--card:#0e0e10;--tx:#f4f4f5;--mu:#8b8b93;--bd:#232326;--h0:#17171a;--h1:#3a3a40;--h2:#6e6e78;--h3:#b4b4bc;--h4:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Outfit,system-ui,sans-serif;min-height:100vh;
+background-image:radial-gradient(ellipse at 50% 120%,#1b1b20 0,transparent 55%)}
+a{color:inherit}.mu,small{color:var(--mu)}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:36px;padding:18px 4vw;background:linear-gradient(#050506e6,#0500);backdrop-filter:blur(6px)}
+.logo{font-size:30px;font-weight:500;letter-spacing:-1px;text-decoration:none}
+nav{display:flex;gap:30px;flex:1}nav a{text-decoration:none;color:var(--mu);padding:6px 0;border-bottom:2px solid transparent;font-size:15px}
+nav a:hover{color:var(--tx)}nav a.on{color:#fff;border-color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #fff9;color:#fff;background:none;border-radius:99px;padding:11px 24px;font:500 15px Outfit,sans-serif;text-decoration:none;cursor:pointer}
+.pill:hover{background:#ffffff14}.pill.solid{background:#fff;color:#000;border-color:#fff}.pill.solid:hover{background:#e4e4e7}
+.burger{display:none;background:none;border:1px solid var(--bd);color:#fff;border-radius:10px;padding:6px 12px;font-size:18px}
+main{padding-top:84px}.page{max-width:900px;margin:0 auto;padding:30px 18px 80px}
+h1.t{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;margin:0 0 6px}h2{font-weight:500;margin:0}
+.sub{color:var(--mu);margin:0 0 24px}
+.hero{position:relative;min-height:calc(100vh - 84px);padding:0 4vw;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero h1{font-size:clamp(76px,13vw,150px);font-weight:600;letter-spacing:-6px;line-height:.95;margin:0 0 20px;text-shadow:0 0 40px #fff3}
+.tag{font-size:clamp(26px,4vw,48px);font-weight:300;color:#a8a8b0;line-height:1.15;margin:0}.tag b{color:#fff;font-weight:600}
+.rule{width:153px;height:1px;background:#555;margin:36px 0 26px}.cc{letter-spacing:.38em;font-size:13px;color:var(--mu);margin-bottom:34px}
+.rock{position:absolute;left:34%;top:3%;width:min(40vw,480px);animation:fl 7s ease-in-out infinite;pointer-events:none}
+.rock .land{height:130px;background:linear-gradient(#26262b,#111);clip-path:polygon(0 30%,8% 20%,22% 28%,40% 12%,60% 26%,78% 14%,92% 24%,100% 30%,92% 55%,80% 70%,68% 86%,54% 100%,44% 84%,30% 76%,16% 62%,6% 50%)}
+.glass{position:relative;z-index:2;display:flex;gap:22px;align-items:center;padding:20px 26px;border:1px solid #ffffff26;border-radius:18px;background:linear-gradient(135deg,#ffffff1f,#ffffff08);backdrop-filter:blur(10px);transform:perspective(700px) rotateY(-4deg) rotateX(4deg);font-size:14px;color:#fff}
+.glass div{min-width:0}.glass small{display:block}.glass b{font-size:17px;font-weight:600}.glass .sep{width:1px;align-self:stretch;background:#fff3}.glass .ic{font-size:30px}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.logo3d{position:absolute;right:5vw;top:30%;width:min(40vw,520px);filter:drop-shadow(0 0 30px #fff2);animation:fl 9s ease-in-out infinite;pointer-events:none}
+.scroll{position:absolute;left:50%;bottom:26px;translate:-50% 0;width:34px;height:52px;border:1px solid #fff9;border-radius:12px;display:grid;place-items:center;text-decoration:none;font-size:14px;background:#000}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:flex;border:1px solid var(--bd);border-radius:99px;padding:3px;background:var(--card);flex-wrap:wrap}
+.seg button{font:inherit;border:0;background:none;color:var(--mu);padding:7px 15px;border-radius:99px;cursor:pointer}.seg button.on{background:#fff;color:#000}
+.bar label{margin-left:auto;font-size:14px;color:var(--mu);cursor:pointer}
+ul.l{list-style:none;margin:0;padding:0;border:1px solid var(--bd);border-radius:18px;background:var(--card);overflow:hidden}
+ul.l li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--bd);cursor:pointer;transition:.15s}
+ul.l li:last-child{border:0}ul.l li:hover{background:var(--h0)}
+.rk{width:32px;text-align:center;font-weight:600;color:var(--mu)}.nm{flex:1;min-width:0}.nm small{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.nm i{font-size:11px;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:0 7px;font-style:normal}
+.chip{background:var(--h0);border:1px solid var(--bd);border-radius:99px;padding:1px 9px;font-size:12px;color:#d4d4d8}.v{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;cursor:pointer;transition:.2s}.pc:hover{border-color:#fff8;transform:translateY(-3px)}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#6e6e78);color:#000;font-weight:600;font-size:18px;margin-bottom:12px}
+.pc b{display:block;font-weight:500}.pc .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}.st b{font-size:30px;font-weight:500;display:block;line-height:1.1}.st small{display:block}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-top:14px}.box h3{margin:0 0 12px;font-weight:500;font-size:17px}
+.heat{overflow-x:auto;padding-bottom:6px}.hw{display:flex;gap:3px;width:max-content}.wk{display:flex;flex-direction:column;gap:3px}
+.ml{height:15px;font-size:11px;color:var(--mu);white-space:nowrap;overflow:visible}
+.c{width:13px;height:13px;border-radius:3px;background:var(--h0)}.l1{background:var(--h1)}.l2{background:var(--h2)}.l3{background:var(--h3)}.l4{background:var(--h4)}
+.leg{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mu);margin-top:8px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.hist{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--bd)}.hist div{flex:1;background:linear-gradient(#fff,#6e6e78);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.hist div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;translate:-50% -4px;background:#fff;color:#000;border-radius:6px;padding:1px 7px;font-size:12px;white-space:nowrap}
+.hax{display:flex;gap:3px;font-size:10px;color:var(--mu);margin-top:4px}.hax span{flex:1;text-align:center;white-space:nowrap}
+.donut{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.donut svg{width:150px;height:150px;transform:rotate(-90deg)}.donut ul{list-style:none;padding:0;margin:0;font-size:14px}.donut li{display:flex;gap:8px;align-items:center;margin:4px 0}.donut li i{width:11px;height:11px;border-radius:3px}
+.back{color:var(--mu);margin-bottom:14px;text-decoration:none;display:inline-block}.back:hover{color:#fff}
+.note{color:var(--mu);font-size:13px;margin-top:8px}h3.s{font-weight:500;margin:26px 0 10px;font-size:18px}
+dialog{width:min(640px,94vw);border:1px solid var(--bd);border-radius:20px;background:var(--card);color:var(--tx);padding:22px}dialog::backdrop{background:#000b}
+.x{float:right;font-size:22px;background:none;border:0;color:#fff;cursor:pointer}
+@media(max-width:760px){nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#050506;padding:8px 4vw 16px;border-bottom:1px solid var(--bd)}nav.open{display:flex}nav a{padding:12px 0}.burger{display:block;margin-left:auto}header{gap:14px}header .pill{padding:8px 16px}
+.rock,.logo3d{opacity:.35}.rock{left:5%;width:90vw}.logo3d{width:75vw;top:42%;right:-10vw}.hero h1{letter-spacing:-3px}.glass{flex-wrap:wrap}}
+</style></head><body>
+<header><a class="logo" href="#/">CoDeC</a>
+<nav id="nav"><a href="#/" data-r="">Home</a><a href="#/leaderboard" data-r="leaderboard">Leaderboard</a><a href="#/contests" data-r="contests">Contests</a><a href="#/profiles" data-r="profiles">Profiles</a><a href="#/about" data-r="about">About</a></nav>
+<a class="pill" href="https://github.com/levi-0071/codec-members" target="_blank" rel="noopener">Join Us →</a><button class="burger" onclick="nav.classList.toggle('open')">☰</button></header>
+<main id="app"></main>
 <dialog id="dlg"><button class="x" onclick="dlg.close()">×</button><div id="dbody"></div></dialog>
-</main>
 <script>
 const LBL={cf:'CF',lc:'LC',cc:'CC'},NAME={cf:'Codeforces',lc:'LeetCode',cc:'CodeChef'};
 const URLS={cf:h=>'https://codeforces.com/profile/'+h,lc:h=>'https://leetcode.com/u/'+h,cc:h=>'https://www.codechef.com/users/'+h};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let D,S={sort:'solved',plat:'all',old:false};
-
-const val=m=>{const d=m.data;
-  if(S.sort==='solved'){if(S.plat==='all'){const a=Object.values(d);return a.length?a.reduce((s,x)=>s+(x.solved||0),0):null}return d[S.plat]?.solved??null}
-  return d[S.plat]?.rating??null};
-const chip=(p,d)=>`<span class="chip">${LBL[p]} <b>${d.solved??'–'}</b>${d.rating?` · ${d.rating}`:''}</span>`;
-
-function render(){
-  const rows=D.members.map((m,i)=>({m,i,v:val(m)})).filter(r=>(S.old||r.m.group==='current')&&r.v!=null).sort((a,b)=>b.v-a.v);
-  $('#list').innerHTML=rows.map((r,k)=>`<li data-i="${r.i}"><span class="rk">${['🥇','🥈','🥉'][k]||k+1}</span><span class="nm">${esc(r.m.name)} ${r.m.group==='old'?'<i>old</i>':''}<small>${Object.entries(r.m.data).map(([p,d])=>chip(p,d)).join('')}</small></span><b class="v">${r.v}</b></li>`).join('')||'<p class="mu" style="padding:16px">No data for this view.</p>';
-}
-const setOn=(sel,attr,v)=>document.querySelectorAll(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset[attr]===v));
-$('#sort').onclick=e=>{const s=e.target.dataset.s;if(!s)return;S.sort=s;
-  $('[data-p=all]').hidden=s==='rating';if(s==='rating'&&S.plat==='all')S.plat='cf';
-  setOn('#sort','s',s);setOn('#plat','p',S.plat);render()};
-$('#plat').onclick=e=>{const p=e.target.dataset.p;if(!p)return;S.plat=p;setOn('#plat','p',p);render()};
-$('#old').onchange=e=>{S.old=e.target.checked;render()};
-$('#list').onclick=e=>{const li=e.target.closest('li');if(li)openM(+li.dataset.i)};
-
-const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const lv=n=>n?n<2?1:n<4?2:n<7?3:4:0;
-function heat(days){
-  const t=new Date();t.setHours(0,0,0,0);const s=new Date(t);s.setDate(t.getDate()-364);s.setDate(s.getDate()-s.getDay());
-  let h='',tot=0,act=0;
-  for(const d=new Date(s);d<=t;d.setDate(d.getDate()+1)){const k=key(d),n=days[k]||0;tot+=n;if(n)act++;
-    h+=`<div class="c l${lv(n)}" title="${k}: ${n}"></div>`}
-  return {h:`<div class="heat"><div class="grid">${h}</div></div>`,tot,act};
-}
-function openM(i){
-  const m=D.members[i],ps=Object.keys(m.data);let tab='all';
-  const draw=()=>{
-    const days={};for(const p of ps)if(tab==='all'||tab===p)for(const[k,n]of Object.entries(m.data[p].days||{}))days[k]=(days[k]||0)+n;
-    const H=heat(days);
-    $('#dbody').innerHTML=`<h2 style="margin:0">${esc(m.name)}</h2>
-    <div class="stats">${ps.map(p=>{const d=m.data[p];return `<div class="st"><small>${NAME[p]}</small><b>${d.solved??'–'} solved</b>${d.rating?`Rating ${d.rating}${d.max?` (max ${d.max})`:''}`:'Unrated'}${d.rank?`<br>${esc(d.rank)}`:''}<br><a href="${URLS[p](m.handles[p])}" target="_blank" rel="noopener">Open profile ↗</a></div>`}).join('')}</div>
-    ${Object.entries(m.errors).map(([p,e])=>`<div class="err">${NAME[p]}: ${esc(e)}</div>`).join('')}
-    <div class="bar"><div class="seg" id="tabs">${['all',...ps].map(p=>`<button data-t="${p}" class="${p===tab?'on':''}">${p==='all'?'All':NAME[p]}</button>`).join('')}</div></div>
-    <div class="mu" style="font-size:13px;margin-bottom:6px">${H.tot} ${tab==='lc'?'submissions':'solved'} in the last year · ${H.act} active days</div>${H.h}
-    <div class="leg">Less <span class="c"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4"></span> More</div>
-    <div class="mu" style="font-size:12px;margin-top:8px">LeetCode's calendar counts submissions, not unique problems.</div>`;
-    $('#tabs').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;draw()}};
-  };
-  draw();dlg.showModal();
-}
+const total=m=>Object.values(m.data).reduce((s,x)=>s+(x.solved||0),0);
 const fmt=t=>new Date(t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
 const dur=m=>m>=60?+(m/60).toFixed(1)+'h':m+'m';
-const cl=c=>D.members.filter(m=>m.data[c.p]?.contests?.[c.id]?.att).length;
-function renderC(){
-  const C=D.contests||{upcoming:[],past:[]},li=(c,i,k,sub)=>`<li data-${k}="${i}"><span class="rk"><span class="chip">${LBL[c.p]}</span></span><span class="nm">${esc(c.name)}<small>${sub}</small></span></li>`;
-  $('#ctv').innerHTML=`<h3>Upcoming contests</h3><ul>${C.upcoming.map((c,i)=>li(c,i,'u',`${fmt(c.start)} · ${dur(c.dur)}${c.start<Date.now()?' · LIVE NOW':''}`)).join('')||'<p class="mu" style="padding:14px">None found.</p>'}</ul>
-  <h3>Recent contests <span class="mu" style="font-weight:400">— tap for leaderboard</span></h3><ul>${C.past.map((c,i)=>li(c,i,'c',`${fmt(c.start)} · ${cl(c)} of ${D.members.filter(m=>m.handles[c.p]).length} members attempted`)).join('')||'<p class="mu" style="padding:14px">None found.</p>'}</ul>`;
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const setOn=(sel,a,v)=>document.querySelectorAll(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset[a]===v));
+
+/* HOME */
+function home(){
+  const top=D.members.filter(m=>m.group==='current').map(m=>({m,t:total(m)})).sort((a,b)=>b.t-a.t)[0];
+  const up=(D.contests?.upcoming||[])[0];
+  return `<section class="hero">
+  <div class="rock"><div class="glass" style="margin-bottom:-30px">
+    <span class="ic">🏆</span><div><small>Leaderboard</small><b>#1 ${top?esc(top.m.name.split(' ')[0])+' · '+top.t+' solved':'–'}</b></div>
+    <span class="sep"></span><span class="ic">📅</span><div><small>Upcoming Contest</small><b>${up?esc(up.name.length>24?up.name.slice(0,24)+'…':up.name):'None'}</b><small>${up?new Date(up.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):''}</small></div></div>
+    <div class="land"></div></div>
+  <svg class="logo3d" viewBox="0 0 400 300" fill="none"><ellipse cx="200" cy="170" rx="165" ry="62" transform="rotate(-22 200 170)" stroke="#fff" stroke-width="5" stroke-dasharray="330 400"/><ellipse cx="200" cy="170" rx="190" ry="80" transform="rotate(-22 200 170)" stroke="#ffffff22"/>
+  <path d="M135 105 70 160l65 55 20-18-45-37 45-37zM265 105l65 55-65 55-20-18 45-37-45-37zM215 80 175 240h25l40-160z" fill="#ddd"/><path d="M345 70l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#fff"/></svg>
+  <h1>CoDeC</h1><p class="tag">CoDeC isn’t just a coding club.<br>It’s a club of <b>problem solvers.</b></p>
+  <div class="rule"></div><div class="cc">CODE &nbsp;•&nbsp; COMPETE &nbsp;•&nbsp; COLLABORATE</div>
+  <div><a class="pill solid" href="#/leaderboard">Explore More →</a></div>
+  <a class="scroll" href="#/leaderboard">↓</a></section>`;
 }
-$('#ctv').onclick=e=>{const l=e.target.closest('li');if(!l)return;const C=D.contests;
-  if(l.dataset.u!=null)window.open(C.upcoming[+l.dataset.u].url,'_blank','noopener');else if(l.dataset.c!=null)openC(C.past[+l.dataset.c])};
-$('#nav').onclick=e=>{const v=e.target.dataset.v;if(!v)return;setOn('#nav','v',v);$('#lbv').hidden=v!=='lb';$('#ctv').hidden=v!=='ct';if(v==='ct')renderC()};
+
+/* LEADERBOARD */
+const val=m=>{const d=m.data;
+  if(S.sort==='solved'){if(S.plat==='all')return Object.keys(d).length?total(m):null;return d[S.plat]?.solved??null}
+  return d[S.plat]?.rating??null};
+const chip=(p,d)=>`<span class="chip">${LBL[p]} <b>${d.solved??'–'}</b>${d.rating?` · ${d.rating}`:''}</span>`;
+const lbPage=()=>`<div class="page"><h1 class="t">Leaderboard</h1><p class="sub">Ranked by problems solved or rating across Codeforces, LeetCode and CodeChef.</p>
+  <div class="bar"><div class="seg" id="sort"><button data-s="solved">Problems solved</button><button data-s="rating">Rating</button></div>
+  <div class="seg" id="plat"><button data-p="all">All</button><button data-p="cf">Codeforces</button><button data-p="lc">LeetCode</button><button data-p="cc">CodeChef</button></div>
+  <label><input type="checkbox" id="old" ${S.old?'checked':''}> Show old members</label></div><ul class="l" id="list"></ul></div>`;
+function lbInit(){
+  const draw=()=>{
+    $('[data-p=all]').hidden=S.sort==='rating';if(S.sort==='rating'&&S.plat==='all')S.plat='cf';
+    setOn('#sort','s',S.sort);setOn('#plat','p',S.plat);
+    const rows=D.members.map((m,i)=>({m,i,v:val(m)})).filter(r=>(S.old||r.m.group==='current')&&r.v!=null).sort((a,b)=>b.v-a.v);
+    $('#list').innerHTML=rows.map((r,k)=>`<li data-i="${r.i}"><span class="rk">${['🥇','🥈','🥉'][k]||k+1}</span><span class="nm">${esc(r.m.name)} ${r.m.group==='old'?'<i>old</i>':''}<small>${Object.entries(r.m.data).map(([p,d])=>chip(p,d)).join('')}</small></span><b class="v">${r.v}</b></li>`).join('')||'<p class="mu" style="padding:16px">No data for this view.</p>';
+  };
+  $('#sort').onclick=e=>{if(e.target.dataset.s){S.sort=e.target.dataset.s;draw()}};
+  $('#plat').onclick=e=>{if(e.target.dataset.p){S.plat=e.target.dataset.p;draw()}};
+  $('#old').onchange=e=>{S.old=e.target.checked;draw()};
+  $('#list').onclick=e=>{const li=e.target.closest('li');if(li)location.hash='#/profile/'+li.dataset.i};
+  draw();
+}
+
+/* CONTESTS */
+const cl=c=>D.members.filter(m=>m.data[c.p]?.contests?.[c.id]?.att).length;
+function ctPage(){
+  const C=D.contests||{upcoming:[],past:[]},li=(c,i,k,sub)=>`<li data-${k}="${i}"><span class="rk"><span class="chip">${LBL[c.p]}</span></span><span class="nm">${esc(c.name)}<small>${sub}</small></span><span class="mu">›</span></li>`;
+  return `<div class="page"><h1 class="t">Contests</h1><p class="sub">Upcoming rounds, and who from the club took part in the recent ones.</p>
+  <h3 class="s">Upcoming</h3><ul class="l" id="up">${C.upcoming.map((c,i)=>li(c,i,'u',`${fmt(c.start)} · ${dur(c.dur)}${c.start<Date.now()?' · LIVE NOW':''}`)).join('')||'<p class="mu" style="padding:14px">None found.</p>'}</ul>
+  <h3 class="s">Recent <span class="mu" style="font-weight:400;font-size:14px">— tap to see who participated</span></h3><ul class="l" id="past">${C.past.map((c,i)=>li(c,i,'c',`${fmt(c.start)} · <b style="color:#fff">${cl(c)}</b> of ${D.members.filter(m=>m.handles[c.p]).length} members participated`)).join('')||'<p class="mu" style="padding:14px">None found.</p>'}</ul></div>`;
+}
+function ctInit(){
+  const C=D.contests;
+  $('#up').onclick=e=>{const l=e.target.closest('li');if(l)window.open(C.upcoming[+l.dataset.u].url,'_blank','noopener')};
+  $('#past').onclick=e=>{const l=e.target.closest('li');if(l)openC(C.past[+l.dataset.c])};
+}
 function openC(c){
-  const rows=D.members.filter(m=>m.handles[c.p]&&(S.old||m.group==='current')).map(m=>({m,r:m.data[c.p]?.contests?.[c.id],bad:!m.data[c.p]}))
+  const rows=D.members.filter(m=>m.handles[c.p]&&m.group==='current').map(m=>({m,r:m.data[c.p]?.contests?.[c.id],bad:!m.data[c.p]}))
    .sort((a,b)=>(!!b.r-!!a.r)||((b.r?.solved??-1)-(a.r?.solved??-1))||((a.r?.rank??1e9)-(b.r?.rank??1e9)));
-  $('#dbody').innerHTML=`<h2 style="margin:0">${esc(c.name)}</h2><div class="mu" style="font-size:13px">${NAME[c.p]} · ${fmt(c.start)} · <a href="${c.url}" target="_blank" rel="noopener">Open contest ↗</a></div>
-  <ul style="margin-top:12px">${rows.map((x,k)=>`<li style="cursor:default"><span class="rk">${x.r?k+1:'–'}</span><span class="nm">${esc(x.m.name)}<small>${x.r?'Attempted'+(x.r.rank?` · rank ${x.r.rank}`:''):x.bad?'Data unavailable':'Did not attempt'}</small></span><b class="v">${x.r?(x.r.solved==null?'✓':x.r.solved+(x.r.total?'/'+x.r.total:'')):'–'}</b></li>`).join('')}</ul>
-  <div class="mu" style="font-size:12px;margin-top:8px">${c.p==='cc'?'CodeChef only shows who took part in rated contests, so ✓ means attempted (problems solved not available).':'Right column = problems solved in the contest.'} Only members with a '+NAME[c.p]+' handle are listed.</div>`.replace("'+NAME[c.p]+'",NAME[c.p]);
+  const n=rows.filter(x=>x.r).length;
+  $('#dbody').innerHTML=`<h2>${esc(c.name)}</h2><div class="mu" style="font-size:14px">${NAME[c.p]} · ${fmt(c.start)} · <a href="${c.url}" target="_blank" rel="noopener">Open contest ↗</a></div>
+  <div class="st" style="margin:14px 0"><b>${n} <span class="mu" style="font-size:16px">of ${rows.length} members participated</span></b></div>
+  <ul class="l">${rows.map((x,k)=>`<li style="cursor:default"><span class="rk">${x.r?k+1:'–'}</span><span class="nm">${esc(x.m.name)}<small>${x.r?'Participated'+(x.r.rank?` · rank ${x.r.rank}`:''):x.bad?'Data unavailable':'Did not participate'}</small></span><b class="v">${x.r?(x.r.solved==null?'✓':x.r.solved+(x.r.total?'/'+x.r.total:'')):'–'}</b></li>`).join('')}</ul>
+  <div class="note">${c.p==='cc'?'CodeChef only shows rated-contest participation (✓), not problems solved.':'Right column = problems solved in the contest.'}</div>`;
   dlg.showModal();
 }
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;
-  $('#upd').textContent='Last updated '+new Date(d.updated).toLocaleString();render()})
- .catch(()=>$('#upd').textContent='No data.json yet — run: node scripts/fetch-data.mjs');
+
+/* PROFILES */
+const prPage=()=>`<div class="page"><h1 class="t">Profiles</h1><p class="sub">Everyone in CoDeC. Tap a profile for their heatmap, contests and problem breakdown.</p>
+  <div class="bar"><label style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}> Show old members</label></div><div class="grid3" id="pg"></div></div>`;
+function prInit(){
+  const draw=()=>{$('#pg').innerHTML=D.members.map((m,i)=>({m,i})).filter(r=>S.old||r.m.group==='current').map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b>${esc(m.name)}</b><small>${total(m)} solved ${m.group==='old'?'· old':''}</small><div class="chips">${Object.keys(m.data).map(p=>`<span class="chip">${LBL[p]}</span>`).join('')||'<small>No handles</small>'}</div></div>`).join('')};
+  $('#old').onchange=e=>{S.old=e.target.checked;draw()};
+  $('#pg').onclick=e=>{const c=e.target.closest('.pc');if(c)location.hash='#/profile/'+c.dataset.i};draw();
+}
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const lv=n=>n?n<2?1:n<4?2:n<7?3:4:0;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function heat(days){
+  const t=new Date();t.setHours(0,0,0,0);const s=new Date(t);s.setDate(t.getDate()-364);s.setDate(s.getDate()-s.getDay());
+  let cols='',tot=0,act=0,pm=-1;
+  for(const d=new Date(s);d<=t;){
+    let cells='',lab='';const m=d.getMonth();
+    if(m!==pm){lab=MON[m];pm=m}
+    for(let i=0;i<7&&d<=t;i++,d.setDate(d.getDate()+1)){const k=key(d),n=days[k]||0;tot+=n;if(n)act++;cells+=`<div class="c l${lv(n)}" title="${k}: ${n}"></div>`}
+    cols+=`<div class="wk"><div class="ml">${lab}</div>${cells}</div>`;
+  }
+  return {h:`<div class="heat"><div class="hw">${cols}</div></div>`,tot,act};
+}
+function donut(parts){
+  const T=parts.reduce((s,x)=>s+x.n,0);if(!T)return '<div class="note">No data yet.</div>';
+  let off=0;const R=60,C=2*Math.PI*R;
+  const arcs=parts.map(x=>{const L=x.n/T*C,e=`<circle r="${R}" cx="75" cy="75" fill="none" stroke="${x.c}" stroke-width="22" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-off}"/>`;off+=L;return e}).join('');
+  return `<div class="donut"><svg viewBox="0 0 150 150">${arcs}</svg><ul>${parts.map(x=>`<li><i style="background:${x.c}"></i>${x.l} <b>${x.n}</b></li>`).join('')}</ul></div>`;
+}
+const SH=['#ffffff','#b4b4bc','#6e6e78','#3a3a40'];
+function profile(i){
+  const m=D.members[i];if(!m)return '<div class="page">Member not found.</div>';
+  const ps=Object.keys(m.data),cf=m.data.cf,lc=m.data.lc;
+  const contests=ps.reduce((s,p)=>s+(m.data[p].contestCount||0),0),hasC=ps.some(p=>m.data[p].contestCount!=null);
+  const best=Math.max(0,...ps.map(p=>m.data[p].rating||0));
+  let h=`<div class="page"><a class="back" href="#/profiles">← All profiles</a>
+  <div style="display:flex;gap:16px;align-items:center"><div class="av" style="width:68px;height:68px;font-size:26px;margin:0">${ini(m.name)}</div><div><h1 class="t" style="font-size:38px;margin:0">${esc(m.name)}</h1><span class="mu">${m.group==='old'?'Alumni':'Current member'}</span></div></div>
+  <div class="stats"><div class="st"><small>Problems solved</small><b>${total(m)}</b></div><div class="st"><small>Contests given</small><b>${hasC?contests:'–'}</b></div><div class="st"><small>Best rating</small><b>${best||'–'}</b></div>
+  ${ps.map(p=>{const d=m.data[p];return `<div class="st"><small>${NAME[p]}</small><b>${d.solved??'–'}</b><small>${d.rating?'Rating '+d.rating+(d.max?' (max '+d.max+')':''):'Unrated'}${d.contestCount!=null?' · '+d.contestCount+' contests':''}</small><a class="mu" style="font-size:12px" href="${URLS[p](m.handles[p])}" target="_blank" rel="noopener">Open profile ↗</a></div>`}).join('')}</div>
+  ${Object.entries(m.errors).map(([p,e])=>`<div class="note" style="color:#d4a24c">${NAME[p]}: ${esc(e)}</div>`).join('')}
+  <div class="box"><h3>Activity heatmap</h3><div class="bar" style="margin-bottom:8px"><div class="seg" id="tabs">${['all',...ps].map(p=>`<button data-t="${p}">${p==='all'?'All':NAME[p]}</button>`).join('')}</div></div><div id="hm"></div></div>
+  <div class="charts">`;
+  if(cf){const rb=cf.rb;
+    h+=`<div class="box"><h3>Codeforces problems by rating</h3>`;
+    if(rb){const ks=Object.keys(rb).map(Number).filter(k=>k>0),hi=Math.max(1600,...ks),bs=[];for(let r=800;r<=hi;r+=100)bs.push([r,rb[r]||0]);const mx=Math.max(1,...bs.map(b=>b[1]));
+      h+=`<div class="hist">${bs.map(([r,n])=>`<div style="height:${n/mx*100}%" data-t="${r}: ${n}"></div>`).join('')}</div><div class="hax">${bs.map(([r],k)=>`<span>${k%4==0?r:''}</span>`).join('')}</div>`;
+      const band=(a,b)=>ks.filter(k=>k>=a&&k<b).reduce((s,k)=>s+rb[k],0);
+      h+=`<div style="margin-top:16px">${donut([{l:'≤1000',n:band(0,1100),c:SH[3]},{l:'1100–1500',n:band(1100,1600),c:SH[2]},{l:'1600–1900',n:band(1600,2000),c:SH[1]},{l:'2000+',n:band(2000,9999),c:SH[0]}].filter(x=>x.n))}</div>`;
+    }else h+='<div class="note">Rating breakdown appears after the next data refresh (GitHub → Actions → Run workflow).</div>';
+    h+='</div>';}
+  if(lc)h+=`<div class="box"><h3>LeetCode by difficulty</h3>${lc.diff?donut([{l:'Easy',n:lc.diff.Easy||0,c:SH[0]},{l:'Medium',n:lc.diff.Medium||0,c:SH[1]},{l:'Hard',n:lc.diff.Hard||0,c:SH[2]}]):'<div class="note">Appears after the next data refresh.</div>'}</div>`;
+  if(!cf&&!lc)h+='<div class="box"><h3>Problem breakdown</h3><div class="note">Available for Codeforces and LeetCode handles.</div></div>';
+  return h+'</div></div>';
+}
+function profInit(i){
+  const m=D.members[i];if(!m)return;const ps=Object.keys(m.data);let tab='all';
+  const draw=()=>{const days={};for(const p of ps)if(tab==='all'||tab===p)for(const[k,n]of Object.entries(m.data[p].days||{}))days[k]=(days[k]||0)+n;
+    const H=heat(days);setOn('#tabs','t',tab);
+    $('#hm').innerHTML=`<div class="note" style="margin:0 0 8px">${H.tot} ${tab==='lc'?'submissions':'solved'} in the last year · ${H.act} active days</div>${H.h}<div class="leg">Less <span class="c"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4"></span> More</div><div class="note">LeetCode's calendar counts submissions, not unique problems.</div>`;
+    const hw=$('.heat');if(hw)hw.scrollLeft=hw.scrollWidth};
+  $('#tabs').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;draw()}};draw();
+}
+
+/* ABOUT + ROUTER */
+const about=()=>`<div class="page"><h1 class="t">About</h1><p class="sub">Code · Compete · Collaborate</p><div class="box" style="line-height:1.7">CoDeC isn’t just a coding club — it’s a club of problem solvers. This dashboard tracks every member’s progress on Codeforces, LeetCode and CodeChef and refreshes automatically every six hours.<br><br><a href="https://github.com/levi-0071/codec-members" target="_blank" rel="noopener">View the source on GitHub ↗</a></div></div>`;
+function route(){
+  if(!D)return;nav.classList.remove('open');
+  const [r,arg]=location.hash.replace(/^#\/?/,'').split('/'),a=$('#app');scrollTo(0,0);
+  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.dataset.r===(r==='profile'?'profiles':r||'')));
+  if(r==='leaderboard'){a.innerHTML=lbPage();lbInit()}
+  else if(r==='contests'){a.innerHTML=ctPage();ctInit()}
+  else if(r==='profiles'){a.innerHTML=prPage();prInit()}
+  else if(r==='profile'){a.innerHTML=profile(+arg);profInit(+arg)}
+  else if(r==='about')a.innerHTML=about();
+  else a.innerHTML=home();
+}
+addEventListener('hashchange',route);
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;route()})
+ .catch(()=>$('#app').innerHTML='<div class="page"><p class="mu">No data.json yet — run: node scripts/fetch-data.mjs</p></div>');
 </script></body></html>
