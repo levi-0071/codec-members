@@ -1,6 +1,9 @@
 name: Update leaderboard data
 
 on:
+  push:
+    paths:
+      - members.json
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
@@ -27,14 +30,15 @@ jobs:
         run: node scripts/check-contests.mjs
 
       - name: Fetch all member and contest data
-        if: github.event_name == 'workflow_dispatch' || steps.contest-check.outputs.refresh == 'true'
+        if: github.event_name != 'schedule' || steps.contest-check.outputs.refresh == 'true'
         run: node scripts/fetch-data.mjs
 
       - name: Commit updated data
-        if: github.event_name == 'workflow_dispatch' || steps.contest-check.outputs.refresh == 'true'
+        if: github.event_name != 'schedule' || steps.contest-check.outputs.refresh == 'true'
         run: |
           git config user.name "dashboard-bot"
           git config user.email "bot@users.noreply.github.com"
           git add docs/data.json
           git commit -m "Update leaderboard data" || exit 0
+          git pull --rebase
           git push
