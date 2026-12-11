@@ -35,6 +35,7 @@ h1.t{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;margin:0
 .sw{display:inline-flex;align-items:center;gap:10px}.sw input{display:none}.tg{width:42px;height:24px;border-radius:99px;background:var(--h1);position:relative;transition:.2s}.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+.tg{background:#fff}.sw input:checked+.tg::after{left:21px;background:#000}
 @keyframes fl{50%{transform:translateY(-14px)}}
 .logo3d{position:absolute;right:1vw;top:18%;width:min(58vw,780px);mix-blend-mode:screen;pointer-events:none}
+.ascii-logo{display:flex;justify-content:center;align-items:center;overflow:hidden}#asciiOutput{color:#fff;font-family:"Courier New",monospace;font-size:clamp(4px,0.65vw,8px);line-height:.85;font-weight:600;white-space:pre;text-align:center;margin:0;letter-spacing:0}
 .tools{position:absolute;left:0;right:0;bottom:22px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
 .tools a{width:64px;height:64px;display:grid;place-items:center;text-decoration:none;animation:fl 5s ease-in-out infinite;animation-delay:var(--d)}
 .tools a span{width:100%;height:100%;display:grid;place-items:center;border:1px solid #ffffff3a;border-radius:16px;background:linear-gradient(135deg,#ffffff1f,#ffffff08);backdrop-filter:blur(6px);color:#fff;font-size:15px;animation:sp 6s linear infinite;animation-delay:var(--d);transition:.2s}
@@ -63,7 +64,7 @@ ul.l li:last-child{border:0}ul.l li:hover{background:var(--h0)}
 .pc{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;cursor:pointer;transition:.2s}.pc:hover{border-color:#fff8;transform:translateY(-3px)}
 .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#6e6e78);color:#000;font-weight:600;font-size:18px;margin-bottom:12px}
 .pc b{display:block;font-weight:500}.pc .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
-.designation-tick{width:18px;height:18px;vertical-align:-3px;margin-right:6px;flex:none}h1 .designation-tick{width:30px;height:30px;vertical-align:-4px;margin-right:10px}.designation-label{display:block;margin-top:3px;color:#e8e8ee;font-size:14px;font-weight:500}.pc .designation-label+small{display:block;margin-top:10px}.profile-group{display:block;margin-top:4px}
+.designation-tick{width:18px;height:18px;vertical-align:-3px;margin-left:6px;flex:none}h1 .designation-tick{width:30px;height:30px;vertical-align:-4px;margin-left:10px}.designation-label{display:block;margin-top:3px;color:#e8e8ee;font-size:14px;font-weight:500}.pc .designation-label+small{display:block;margin-top:10px}.profile-group{display:block;margin-top:4px}
 .name-rating{transition:color .2s ease}.rating-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);border-radius:99px;background:color-mix(in srgb,var(--rc) 12%,transparent);color:var(--rc);font-size:11px;font-variant-numeric:tabular-nums}.rating-chip b{font-size:10px;letter-spacing:.04em}
 .profile-sort{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .profile-sort select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:9px 14px;font:inherit}
@@ -133,7 +134,7 @@ function home(){
   <div class="rock"><a class="glass" href="#/contests" style="margin-bottom:-30px">
     <span class="ic">📅</span><div><small>Upcoming Contest</small><b>${up?esc(up.name.length>24?up.name.slice(0,24)+'…':up.name):'None'}</b><small>${up?new Date(up.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):''}</small></div></a>
     <div class="land"></div></div>
-  <img class="logo3d" src="bracket.gif" alt="">
+  <div class="ascii-logo logo3d" aria-hidden="true"><img id="logoSource" src="bracket.gif" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><pre id="asciiOutput"></pre></div>
   <h1>CoDeC</h1><p class="tag">CoDeC isn’t just a coding club.<br>It’s a club of <b>problem solvers.</b></p>
   <div class="rule"></div><div class="cc">CODE &nbsp;•&nbsp; COMPETE &nbsp;•&nbsp; COLLABORATE</div>
   <div><a class="pill solid" href="#/leaderboard">Explore More →</a></div>
@@ -189,7 +190,7 @@ function ctInit(){
         fetch('members-updated-final.json?t='+stamp,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('members config refresh failed');return r.json()})
       ]);
       const byName=new Map((d.members||[]).map(m=>[m.name,m]));
-      const ordered=config.map(c=>({...byName.get(c.name),...c,data:byName.get(c.name)?.data||{}})).filter(m=>m.name);
+      const ordered=config.map(c=>({...byName.get(c.name),...c,handles:{...byName.get(c.name)?.handles,...c.handles},data:byName.get(c.name)?.data||{}})).filter(m=>m.name);
       const configured=new Set(config.map(c=>c.name));
       D={...d,members:[...ordered,...(d.members||[]).filter(m=>!configured.has(m.name))]};
       route();
@@ -204,7 +205,7 @@ function openC(c){
   const n=rows.filter(x=>x.r).length;
   $('#dbody').innerHTML=`<h2>${esc(c.name)}</h2><div class="mu" style="font-size:14px">${NAME[c.p]} · ${fmt(c.start)} · <a href="${c.url}" target="_blank" rel="noopener">Open contest ↗</a></div>
   <div class="st" style="margin:14px 0"><b>${n} <span class="mu" style="font-size:16px">of ${rows.length} members participated</span></b></div>
-  <ul class="l">${rows.map((x,k)=>`<li style="cursor:default"><span class="rk">${x.r?k+1:'–'}</span><span class="nm"><span class="name-rating" style="${nameStyle(x.m)}">${tickIcon(x.m)}${esc(x.m.name)}</span>${desigLabel(x.m)}<small>${x.m.group==='old'?'Old member · ':''}${x.r?'Participated'+(x.r.rank?` · rank ${x.r.rank}`:''):x.bad?'Data unavailable':'Did not participate'}</small></span><b class="v">${x.r?(x.r.solved==null?'✓':x.r.solved+(x.r.total?'/'+x.r.total:'')):'–'}</b></li>`).join('')}</ul>
+  <ul class="l">${rows.map((x,k)=>`<li style="cursor:default"><span class="rk">${x.r?k+1:'–'}</span><span class="nm"><span class="name-rating" style="${nameStyle(x.m)}">${esc(x.m.name)}${tickIcon(x.m)}</span>${desigLabel(x.m)}<small>${x.m.group==='old'?'Old member · ':''}${x.r?'Participated'+(x.r.rank?` · rank ${x.r.rank}`:''):x.bad?'Data unavailable':'Did not participate'}</small></span><b class="v">${x.r?(x.r.solved==null?'✓':x.r.solved+(x.r.total?'/'+x.r.total:'')):'–'}</b></li>`).join('')}</ul>
   <div class="note">${c.p==='cc'?'CodeChef only shows rated-contest participation (✓), not problems solved.':'Right column = problems solved in the contest.'}</div>`;
   dlg.showModal();
 }
@@ -219,7 +220,7 @@ function prInit(){
     let rows=D.members.map((m,i)=>({m,i})).filter(r=>S.old||r.m.group==='current'||isFeatured(r.m));
     // Rating sort uses the generated weighted CF-equivalent score for every visible profile.
     rows.sort((a,b)=>sortMode==='rating'?weightedScore(b.m)-weightedScore(a.m):a.i-b.i);
-    $('#pg').innerHTML=rows.map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b class="name-rating" style="${nameStyle(m)}">${tickIcon(m)}${esc(m.name)}</b>${desigLabel(m)}<small>${total(m)} solved ${m.group==='old'?'· Members':'· New members'}${weightedScore(m)?' · Score '+Math.round(weightedScore(m)):''}</small><div class="chips">${ratingChips(m)||'<small>No ratings yet</small>'}</div></div>`).join('');
+    $('#pg').innerHTML=rows.map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}</b>${desigLabel(m)}<small>${total(m)} solved ${m.group==='old'?'· Members':'· New members'}${weightedScore(m)?' · Score '+Math.round(weightedScore(m)):''}</small><div class="chips">${ratingChips(m)||'<small>No ratings yet</small>'}</div></div>`).join('');
   };
   $('#old').onchange=e=>{S.old=e.target.checked;draw()};
   $('#profileSort').onchange=e=>{sortMode=e.target.value;draw()};
@@ -277,7 +278,7 @@ function profile(i){
   const contests=ps.reduce((s,p)=>s+(m.data[p].contestCount||0),0),hasC=ps.some(p=>m.data[p].contestCount!=null);
   const best=Math.max(0,...ps.map(p=>m.data[p].rating||0));
   let h=`<div class="page"><a class="back" href="#/profiles">← All profiles</a>
-  <div style="display:flex;gap:16px;align-items:center"><div class="av" style="width:68px;height:68px;font-size:26px;margin:0">${ini(m.name)}</div><div><h1 class="t name-rating" style="font-size:38px;margin:0;${nameStyle(m)}">${tickIcon(m)}${esc(m.name)}</h1>${desigLabel(m)}<span class="mu profile-group">${m.group==='old'?'Members':'New members'}</span></div></div>
+  <div style="display:flex;gap:16px;align-items:center"><div class="av" style="width:68px;height:68px;font-size:26px;margin:0">${ini(m.name)}</div><div><h1 class="t name-rating" style="font-size:38px;margin:0;${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}</h1>${desigLabel(m)}<span class="mu profile-group">${m.group==='old'?'Members':'New members'}</span></div></div>
   <div class="stats"><div class="st"><small>Problems solved</small><b>${total(m)}</b></div><div class="st"><small>Contests given</small><b>${hasC?contests:'–'}</b></div><div class="st"><small>Weighted score</small><b>${weightedScore(m)?Math.round(weightedScore(m)):'–'}</b><small>CF-equivalent weighted average</small></div>
   ${ps.map(p=>{const d=m.data[p];return `<div class="st"><small>${NAME[p]}</small><b>${d.solved??'–'}</b><small>${d.rating?`<span style="color:${ratingColor(p,d.rating)};font-weight:700">Rating ${d.rating}</span>`+(d.max?' (max '+d.max+')':''):'Unrated'}${d.contestCount!=null?' · '+d.contestCount+' contests':''}</small><a class="mu" style="font-size:12px" href="${URLS[p](m.handles[p])}" target="_blank" rel="noopener">Open profile ↗</a></div>`}).join('')}</div>
   ${Object.entries(m.errors).map(([p,e])=>`<div class="note" style="color:#d4a24c">${NAME[p]}: ${esc(e)}</div>`).join('')}
@@ -308,6 +309,32 @@ function profInit(i){
 const about=()=>`<div class="page"><h1 class="t">About</h1><p class="sub">Code · Compete · Collaborate</p><div class="box" style="line-height:1.7">CoDeC isn’t just a coding club — it’s a club of problem solvers. This dashboard tracks every member’s progress on Codeforces, LeetCode, CodeChef and AtCoder and refreshes automatically every six hours.<h3 class="s" style="margin-top:24px">Connect with CoDeC</h3><div class="social-icons" style="justify-content:flex-start;flex-wrap:wrap"><a href="https://chat.whatsapp.com/F1tvFSfnN5W3qKbzyorM5b" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">WhatsApp ↗</a><a href="https://www.instagram.com/codecmitwpu/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">Instagram ↗</a><a href="https://www.linkedin.com/company/codecofficial/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">LinkedIn ↗</a></div></div></div>`;
 let TT;function typer(){clearTimeout(TT);const P=['./solve --daily','git commit -m "AC ✔"','codeforces --contest live','while(!AC) retry();','./compete --collaborate'];let p=0,c=0,d=0;const el=$('#ty');
   (function t(){if(!el||!el.isConnected)return;const w=P[p];c+=d?-1:1;el.textContent=w.slice(0,c);let ms=d?30:70;if(!d&&c===w.length){d=1;ms=1400}else if(d&&!c){d=0;p=(p+1)%P.length;ms=300}TT=setTimeout(t,ms)})()}
+let ASC=0;
+function asciiInit(){
+  const img=document.getElementById('logoSource'),output=document.getElementById('asciiOutput');
+  if(!img||!output)return;
+  const id=++ASC,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),chars='  .:01';
+  img.onerror=()=>{ASC++};
+  function renderASCII(){
+    if(id!==ASC||!output.isConnected)return; // stop when the page changes
+    if(!img.complete||!img.naturalWidth){requestAnimationFrame(renderASCII);return}
+    const width=Math.min(180,Math.max(70,Math.floor(output.parentElement.clientWidth/5)));
+    const height=Math.floor(width*img.naturalHeight/img.naturalWidth*0.69);
+    canvas.width=width;canvas.height=height;
+    ctx.clearRect(0,0,width,height);ctx.drawImage(img,0,0,width,height);
+    const px=ctx.getImageData(0,0,width,height).data;let result='';
+    for(let y=0;y<height;y++){
+      for(let x=0;x<width;x++){
+        const i=(y*width+x)*4,v=((px[i]+px[i+1]+px[i+2])/3)*(px[i+3]/255);
+        result+=chars[Math.min(chars.length-1,Math.floor(v/256*chars.length))];
+      }
+      result+='\n';
+    }
+    output.textContent=result;
+    requestAnimationFrame(renderASCII);
+  }
+  renderASCII();
+}
 function route(){
   if(!D)return;nav.classList.remove('open');
   const [r,arg]=location.hash.replace(/^#\/?/,'').split('/'),a=$('#app');scrollTo(0,0);
@@ -317,7 +344,7 @@ function route(){
   else if(r==='profiles'){a.innerHTML=prPage();prInit()}
   else if(r==='profile'){a.innerHTML=profile(+arg);profInit(+arg)}
   else if(r==='about')a.innerHTML=about();
-  else{a.innerHTML=home();typer()}
+  else{a.innerHTML=home();typer();asciiInit()}
 }
 addEventListener('hashchange',route);
 // Load computed ratings/activity from data.json, then overlay member order and
@@ -327,7 +354,7 @@ Promise.all([
   fetch('members-updated-final.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('members-updated-final.json not found');return r.json()})
 ]).then(([d,config])=>{
   const byName=new Map((d.members||[]).map(m=>[m.name,m]));
-  const ordered=config.map(c=>({...byName.get(c.name),...c,data:byName.get(c.name)?.data||{}}))
+  const ordered=config.map(c=>({...byName.get(c.name),...c,handles:{...byName.get(c.name)?.handles,...c.handles},data:byName.get(c.name)?.data||{}}))
     .filter(m=>m.name);
   const configured=new Set(config.map(c=>c.name));
   D={...d,members:[...ordered,...(d.members||[]).filter(m=>!configured.has(m.name))]};
