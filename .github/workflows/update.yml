@@ -1,16 +1,40 @@
 name: Update leaderboard data
+
 on:
-  schedule: [{ cron: '0 */6 * * *' }]
+  schedule:
+    - cron: '*/15 * * * *'
   workflow_dispatch:
-permissions: { contents: write }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: codec-leaderboard-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: node scripts/fetch-data.mjs
-      - run: |
-          git config user.name "dashboard-bot"; git config user.email "bot@users.noreply.github.com"
-          git add docs/data.json; git commit -m "Update data" || exit 0; git push
+        with:
+          node-version: 20
+
+      - name: Check whether a full refresh is due
+        id: contest-check
+        run: node scripts/check-contests.mjs
+
+      - name: Fetch all member and contest data
+        if: github.event_name == 'workflow_dispatch' || steps.contest-check.outputs.refresh == 'true'
+        run: node scripts/fetch-data.mjs
+
+      - name: Commit updated data
+        if: github.event_name == 'workflow_dispatch' || steps.contest-check.outputs.refresh == 'true'
+        run: |
+          git config user.name "dashboard-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/data.json
+          git commit -m "Update leaderboard data" || exit 0
+          git push
