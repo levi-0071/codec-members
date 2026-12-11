@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CoDeC – Code · Compete · Collaborate</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#050506;--card:#0e0e10;--tx:#f4f4f5;--mu:#8b8b93;--bd:#232326;--h0:#17171a;--h1:#3a3a40;--h2:#6e6e78;--h3:#b4b4bc;--h4:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -63,17 +63,56 @@ dialog{width:min(640px,94vw);border:1px solid var(--bd);border-radius:20px;backg
 .x{float:right;font-size:22px;background:none;border:0;color:#fff;cursor:pointer}
 @media(max-width:760px){nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#050506;padding:8px 4vw 16px;border-bottom:1px solid var(--bd)}nav.open{display:flex}nav a{padding:12px 0}.burger{display:block;margin-left:auto}header{gap:14px}header .pill{padding:8px 16px}
 .rock,.logo3d{opacity:.35}.rock{left:5%;width:90vw}.logo3d{width:75vw;top:42%;right:-10vw}.hero h1{letter-spacing:-3px}.glass{flex-wrap:wrap}}
+/* CoDeC terminal redesign */
+:root{--bg:#050505;--card:#080808;--tx:#f4f4f4;--mu:#a0a0a0;--bd:#555;--h0:#171717;--h1:#383838;--h2:#666;--h3:#aaa;--h4:#fff}
+body{font-family:'IBM Plex Mono',monospace;background-color:#050505;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:28px 28px}
+header{padding:12px 3vw;gap:30px;background:#050505ef;border-bottom:1px solid #777;backdrop-filter:blur(12px)}
+.logo{font-family:'IBM Plex Mono',monospace;font-size:22px;letter-spacing:0;white-space:nowrap}.prompt{font-weight:700}
+nav{justify-content:center;gap:clamp(12px,3vw,42px)}nav a{font-size:13px;color:#aaa;border:1px solid transparent;padding:7px 10px}
+nav a::before{content:'[ ';color:#777}nav a::after{content:' ]';color:#777}
+nav a.on{border:1px solid #aaa;color:#fff}
+.pill{border-radius:4px;padding:9px 14px;font:500 12px 'IBM Plex Mono',monospace;border-color:#aaa}
+.pill.solid{background:#fff;color:#000}
+main{padding-top:65px}
+.hero{min-height:calc(100vh - 65px);padding:7vh 4vw 5vh;justify-content:center}
+.hero h1{font-family:'IBM Plex Mono',monospace;font-size:clamp(66px,10vw,124px);font-weight:600;letter-spacing:-.08em;margin:12px 0 20px;text-shadow:0 0 28px #fff3}
+.cursor{font-weight:400;margin-left:12px;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{opacity:0}}
+.eyebrow,.cc{font-size:12px;letter-spacing:.08em;color:#aaa}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:clamp(20px,2.4vw,31px);color:#aaa}.tag b{color:#fff}
+.rule{width:170px;background:#aaa;margin:24px 0 16px}.cc{line-height:1.8;margin-bottom:25px}
+.rock{left:36%;top:4%;width:min(40vw,430px);z-index:3;animation:fl 6s ease-in-out infinite}
+.rock .land{height:80px;background:linear-gradient(#333,#101010);clip-path:polygon(0 40%,12% 20%,25% 35%,43% 12%,60% 30%,80% 18%,100% 40%,88% 65%,68% 82%,48% 100%,25% 78%,8% 62%)}
+.glass{display:block;border:1px solid #aaa;border-radius:3px;background:#080808ed;backdrop-filter:blur(10px);transform:none;padding:0;box-shadow:0 0 24px #fff1;color:#fff;text-decoration:none}
+.contest-island{position:relative;z-index:4;transition:transform .25s,border-color .25s,box-shadow .25s}.contest-island:hover{transform:translateY(-5px);border-color:#fff;box-shadow:0 0 28px #fff3}
+.terminal-head{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #555;color:#aaa;font-size:12px}
+.terminal-head>span:first-child{color:#fff}.terminal-head i{flex:1}.terminal-head b{font-weight:400;color:#fff}
+.contest-body{display:flex;align-items:center;gap:22px;padding:18px 25px}.contest-body .ic{font-size:29px}
+.contest-body b{font-size:14px;font-weight:600;display:block}.contest-body small{display:block;margin-top:7px;color:#bbb;font-size:12px}.arrow{margin-left:12px;font-size:17px}
+.logo3d{position:absolute;right:3vw;top:31%;width:min(38vw,490px);height:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 18px #fff4);animation:logoDrift 8s ease-in-out infinite;pointer-events:none}
+@keyframes logoDrift{0%,100%{transform:translate3d(0,0,0) rotate(-3deg)}50%{transform:translate3d(-10px,-18px,0) rotate(2deg)}}
+.scroll{border-radius:3px}.page{font-family:'IBM Plex Mono',monospace}h1.t{font-weight:500;letter-spacing:-.06em}
+.seg{border-radius:3px}.seg button{font-family:inherit;border-radius:2px;font-size:12px}
+ul.l,.pc,.st,.box{border-radius:3px;background:#090909ef;border-color:#555}.pc:hover{border-color:#fff}
+.member-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-width:270px;padding:3px;border:1px solid #888;border-radius:3px;background:#090909;isolation:isolate}
+.member-switch .switch-thumb{position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:#f2f2f2;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.member-switch[data-view="old"] .switch-thumb{transform:translateX(100%)}
+.member-switch button{border:0;background:transparent;color:#aaa;padding:9px 10px;font:12px 'IBM Plex Mono',monospace;cursor:pointer;white-space:nowrap}
+.member-switch button.active{color:#050505;font-weight:700}
+@media(max-width:760px){header{gap:12px;padding:10px 4vw}nav{gap:0}nav a{padding:10px 0;border:0}nav a::before,nav a::after{display:none}
+.hero{padding-top:15vh}.rock{left:4%;top:2%;width:92vw;opacity:1}.logo3d{width:75vw;top:48%;right:-12vw;opacity:.65}
+.hero h1{font-size:clamp(60px,17vw,100px)}.tag{font-size:20px}.cc{font-size:10px}.member-switch{width:100%;min-width:0}.bar{align-items:stretch}}
 </style></head><body>
-<header><a class="logo" href="#/">CoDeC</a>
-<nav id="nav"><a href="#/" data-r="">Home</a><a href="#/leaderboard" data-r="leaderboard">Leaderboard</a><a href="#/contests" data-r="contests">Contests</a><a href="#/profiles" data-r="profiles">Profiles</a><a href="#/about" data-r="about">About</a></nav>
-<a class="pill" href="https://github.com/levi-0071/codec-members" target="_blank" rel="noopener">Join Us →</a><button class="burger" onclick="nav.classList.toggle('open')">☰</button></header>
+<header><a class="logo" href="#/"><span class="prompt">&gt;_</span> CoDeC</a>
+<nav id="nav"><a href="#/" data-r="">Home</a><a href="#/about" data-r="about">About</a><a href="#/profiles" data-r="profiles">Members</a><a href="#/contests" data-r="contests">Contests</a><a href="https://github.com/levi-0071/codec-members" target="_blank" rel="noopener">Community</a></nav>
+<a class="pill" href="https://github.com/levi-0071/codec-members" target="_blank" rel="noopener">↗ Join Us</a><button class="burger" onclick="nav.classList.toggle('open')">☰</button></header>
 <main id="app"></main>
 <dialog id="dlg"><button class="x" onclick="dlg.close()">×</button><div id="dbody"></div></dialog>
 <script>
 const LBL={cf:'CF',lc:'LC',cc:'CC'},NAME={cf:'Codeforces',lc:'LeetCode',cc:'CodeChef'};
 const URLS={cf:h=>'https://codeforces.com/profile/'+h,lc:h=>'https://leetcode.com/u/'+h,cc:h=>'https://www.codechef.com/users/'+h};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D,S={sort:'solved',plat:'all',old:false};
+let D,S={sort:'solved',plat:'all',memberGroup:'current'};
 const total=m=>Object.values(m.data).reduce((s,x)=>s+(x.solved||0),0);
 const fmt=t=>new Date(t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
 const dur=m=>m>=60?+(m/60).toFixed(1)+'h':m+'m';
@@ -82,20 +121,24 @@ const setOn=(sel,a,v)=>document.querySelectorAll(sel+' button').forEach(b=>b.cla
 
 /* HOME */
 function home(){
-  const top=D.members.filter(m=>m.group==='current').map(m=>({m,t:total(m)})).sort((a,b)=>b.t-a.t)[0];
   const up=(D.contests?.upcoming||[])[0];
   return `<section class="hero">
-  <div class="rock"><div class="glass" style="margin-bottom:-30px">
-    <span class="ic">🏆</span><div><small>Leaderboard</small><b>#1 ${top?esc(top.m.name.split(' ')[0])+' · '+top.t+' solved':'–'}</b></div>
-    <span class="sep"></span><span class="ic">📅</span><div><small>Upcoming Contest</small><b>${up?esc(up.name.length>24?up.name.slice(0,24)+'…':up.name):'None'}</b><small>${up?new Date(up.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):''}</small></div></div>
-    <div class="land"></div></div>
-  <svg class="logo3d" viewBox="0 0 400 300" fill="none"><ellipse cx="200" cy="170" rx="165" ry="62" transform="rotate(-22 200 170)" stroke="#fff" stroke-width="5" stroke-dasharray="330 400"/><ellipse cx="200" cy="170" rx="190" ry="80" transform="rotate(-22 200 170)" stroke="#ffffff22"/>
-  <path d="M135 105 70 160l65 55 20-18-45-37 45-37zM265 105l65 55-65 55-20-18 45-37-45-37zM215 80 175 240h25l40-160z" fill="#ddd"/><path d="M345 70l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#fff"/></svg>
-  <h1>CoDeC</h1><p class="tag">CoDeC isn’t just a coding club.<br>It’s a club of <b>problem solvers.</b></p>
-  <div class="rule"></div><div class="cc">CODE &nbsp;•&nbsp; COMPETE &nbsp;•&nbsp; COLLABORATE</div>
-  <div><a class="pill solid" href="#/leaderboard">Explore More →</a></div>
-  <a class="scroll" href="#/leaderboard">↓</a></section>`;
+  <div class="rock">
+    ${up?`<a class="glass contest-island" href="#/contests" aria-label="View upcoming contests">
+      <div class="terminal-head"><span>&gt;_</span><span>Upcoming Contest</span><i></i><b>□</b></div>
+      <div class="contest-body"><span class="ic">♜</span><div><b>${esc(up.name.length>34?up.name.slice(0,34)+'…':up.name)}</b><small>▦ ${new Date(up.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})} <span class="arrow">→</span></small></div></div>
+    </a>`:`<a class="glass contest-island" href="#/contests"><div class="terminal-head">&gt;_ &nbsp; Upcoming Contest</div><div class="contest-body"><b>No upcoming contests</b><small>View contest archive →</small></div></a>`}
+    <div class="land"></div>
+  </div>
+  <img class="logo3d" src="codec-logo.png" alt="CoDeC dotted orbital logo">
+  <div class="eyebrow">[ &nbsp; Code &nbsp; • &nbsp; Compete &nbsp; • &nbsp; Collaborate &nbsp; ]</div>
+  <h1>CoDeC<span class="cursor">|</span></h1><p class="tag">CoDeC isn't just a coding club.<br>It's a club of <b>problem solvers.</b></p>
+  <div class="rule"></div><div class="cc">AT MIT-WPU, WE FOSTER A CULTURE OF COMPETITIVE PROGRAMMING,<br>PROBLEM-SOLVING, AND CONTINUOUS LEARNING.</div>
+  <div><a class="pill solid" href="#/contests">Explore Contests →</a></div>
+  <a class="scroll" href="#/contests">↓</a></section>`;
 }
+
+const memberSwitch=()=>`<div class="member-switch" id="member-switch" data-view="${S.memberGroup}" role="group" aria-label="Choose member group"><span class="switch-thumb"></span><button type="button" data-group="current" class="${S.memberGroup==='current'?'active':''}">Current Members</button><button type="button" data-group="old" class="${S.memberGroup==='old'?'active':''}">Alumni</button></div>`;
 
 /* LEADERBOARD */
 const val=m=>{const d=m.data;
@@ -105,17 +148,17 @@ const chip=(p,d)=>`<span class="chip">${LBL[p]} <b>${d.solved??'–'}</b>${d.rat
 const lbPage=()=>`<div class="page"><h1 class="t">Leaderboard</h1><p class="sub">Ranked by problems solved or rating across Codeforces, LeetCode and CodeChef.</p>
   <div class="bar"><div class="seg" id="sort"><button data-s="solved">Problems solved</button><button data-s="rating">Rating</button></div>
   <div class="seg" id="plat"><button data-p="all">All</button><button data-p="cf">Codeforces</button><button data-p="lc">LeetCode</button><button data-p="cc">CodeChef</button></div>
-  <label><input type="checkbox" id="old" ${S.old?'checked':''}> Show old members</label></div><ul class="l" id="list"></ul></div>`;
+  ${memberSwitch()}</div><ul class="l" id="list"></ul></div>`;
 function lbInit(){
   const draw=()=>{
     $('[data-p=all]').hidden=S.sort==='rating';if(S.sort==='rating'&&S.plat==='all')S.plat='cf';
     setOn('#sort','s',S.sort);setOn('#plat','p',S.plat);
-    const rows=D.members.map((m,i)=>({m,i,v:val(m)})).filter(r=>(S.old||r.m.group==='current')&&r.v!=null).sort((a,b)=>b.v-a.v);
+    const rows=D.members.map((m,i)=>({m,i,v:val(m)})).filter(r=>(r.m.group===S.memberGroup)&&r.v!=null).sort((a,b)=>b.v-a.v);
     $('#list').innerHTML=rows.map((r,k)=>`<li data-i="${r.i}"><span class="rk">${['🥇','🥈','🥉'][k]||k+1}</span><span class="nm">${esc(r.m.name)} ${r.m.group==='old'?'<i>old</i>':''}<small>${Object.entries(r.m.data).map(([p,d])=>chip(p,d)).join('')}</small></span><b class="v">${r.v}</b></li>`).join('')||'<p class="mu" style="padding:16px">No data for this view.</p>';
   };
   $('#sort').onclick=e=>{if(e.target.dataset.s){S.sort=e.target.dataset.s;draw()}};
   $('#plat').onclick=e=>{if(e.target.dataset.p){S.plat=e.target.dataset.p;draw()}};
-  $('#old').onchange=e=>{S.old=e.target.checked;draw()};
+  $('#member-switch').onclick=e=>{const b=e.target.closest('button[data-group]');if(b){S.memberGroup=b.dataset.group;const sw=$('#member-switch');sw.dataset.view=S.memberGroup;sw.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.group===S.memberGroup));draw()}};
   $('#list').onclick=e=>{const li=e.target.closest('li');if(li)location.hash='#/profile/'+li.dataset.i};
   draw();
 }
@@ -146,10 +189,10 @@ function openC(c){
 
 /* PROFILES */
 const prPage=()=>`<div class="page"><h1 class="t">Profiles</h1><p class="sub">Everyone in CoDeC. Tap a profile for their heatmap, contests and problem breakdown.</p>
-  <div class="bar"><label style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}> Show old members</label></div><div class="grid3" id="pg"></div></div>`;
+  <div class="bar">${memberSwitch()}</div><div class="grid3" id="pg"></div></div>`;
 function prInit(){
-  const draw=()=>{$('#pg').innerHTML=D.members.map((m,i)=>({m,i})).filter(r=>S.old||r.m.group==='current').map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b>${esc(m.name)}</b><small>${total(m)} solved ${m.group==='old'?'· old':''}</small><div class="chips">${Object.keys(m.data).map(p=>`<span class="chip">${LBL[p]}</span>`).join('')||'<small>No handles</small>'}</div></div>`).join('')};
-  $('#old').onchange=e=>{S.old=e.target.checked;draw()};
+  const draw=()=>{$('#pg').innerHTML=D.members.map((m,i)=>({m,i})).filter(r=>r.m.group===S.memberGroup).map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b>${esc(m.name)}</b><small>${total(m)} solved ${m.group==='old'?'· old':''}</small><div class="chips">${Object.keys(m.data).map(p=>`<span class="chip">${LBL[p]}</span>`).join('')||'<small>No handles</small>'}</div></div>`).join('')};
+  $('#member-switch').onclick=e=>{const b=e.target.closest('button[data-group]');if(b){S.memberGroup=b.dataset.group;const sw=$('#member-switch');sw.dataset.view=S.memberGroup;sw.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.group===S.memberGroup));draw()}};
   $('#pg').onclick=e=>{const c=e.target.closest('.pc');if(c)location.hash='#/profile/'+c.dataset.i};draw();
 }
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
