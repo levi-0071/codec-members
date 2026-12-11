@@ -34,7 +34,7 @@ h1.t{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;margin:0
 .social-icons a:hover{color:#888888;transform:translateY(-5px)}
 .sw{display:inline-flex;align-items:center;gap:10px}.sw input{display:none}.tg{width:42px;height:24px;border-radius:99px;background:var(--h1);position:relative;transition:.2s}.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+.tg{background:#fff}.sw input:checked+.tg::after{left:21px;background:#000}
 @keyframes fl{50%{transform:translateY(-14px)}}
-.logo3d{position:absolute;right:5vw;top:30%;width:min(40vw,520px);filter:drop-shadow(0 0 30px #fff2);animation:fl 9s ease-in-out infinite;pointer-events:none}
+.logo3d{position:absolute;right:5vw;top:30%;width:min(40vw,520px);mix-blend-mode:screen;pointer-events:none}
 .tools{position:absolute;left:0;right:0;bottom:22px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
 .tools a{width:64px;height:64px;display:grid;place-items:center;text-decoration:none;animation:fl 5s ease-in-out infinite;animation-delay:var(--d)}
 .tools a span{width:100%;height:100%;display:grid;place-items:center;border:1px solid #ffffff3a;border-radius:16px;background:linear-gradient(135deg,#ffffff1f,#ffffff08);backdrop-filter:blur(6px);color:#fff;font-size:15px;animation:sp 6s linear infinite;animation-delay:var(--d);transition:.2s}
@@ -106,13 +106,12 @@ function home(){
   <div class="rock"><a class="glass" href="#/contests" style="margin-bottom:-30px">
     <span class="ic">📅</span><div><small>Upcoming Contest</small><b>${up?esc(up.name.length>24?up.name.slice(0,24)+'…':up.name):'None'}</b><small>${up?new Date(up.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):''}</small></div></a>
     <div class="land"></div></div>
-  <svg class="logo3d" viewBox="0 0 400 300" fill="none"><ellipse cx="200" cy="170" rx="165" ry="62" transform="rotate(-22 200 170)" stroke="#fff" stroke-width="5" stroke-dasharray="330 400"/><ellipse cx="200" cy="170" rx="190" ry="80" transform="rotate(-22 200 170)" stroke="#ffffff22"/>
-  <path d="M135 105 70 160l65 55 20-18-45-37 45-37zM265 105l65 55-65 55-20-18 45-37-45-37zM215 80 175 240h25l40-160z" fill="#ddd"/><path d="M345 70l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#fff"/></svg>
+  <img class="logo3d" src="hud.gif" alt="">
   <h1>CoDeC</h1><p class="tag">CoDeC isn’t just a coding club.<br>It’s a club of <b>problem solvers.</b></p>
   <div class="rule"></div><div class="cc">CODE &nbsp;•&nbsp; COMPETE &nbsp;•&nbsp; COLLABORATE</div>
   <div><a class="pill solid" href="#/leaderboard">Explore More →</a></div>
   <div class="term">$ <span id="ty"></span><i></i></div></section>
-  <section class="info" id="info"><h2>Why programming?</h2><p class="sub">Coding is more than syntax — it's how you think.</p>
+  <section class="info" id="info"><h2>Why competitive programming?</h2><p class="sub">Coding is more than syntax — it's how you think.</p>
   <div class="grid3"><div class="pc"><b>🧩 Problem solving</b><small>Break big problems into small, solvable pieces and build logic that scales.</small></div>
   <div class="pc"><b>⚡ Data structures & algorithms</b><small>Arrays, graphs, DP and more — the toolkit behind every efficient program.</small></div>
   <div class="pc"><b>🏁 Contests</b><small>Codeforces, LeetCode and CodeChef rounds train speed, accuracy and calm under pressure.</small></div>
@@ -175,11 +174,37 @@ function openC(c){
 
 /* PROFILES */
 const prPage=()=>`<div class="page"><h1 class="t">Profiles</h1><p class="sub">Everyone in CoDeC. Tap a profile for their heatmap, contests and problem breakdown.</p>
-  <div class="bar"><label class="sw" style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label></div><div class="grid3" id="pg"></div></div>`;
+  <div class="bar"><label class="sw" style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label></div><div class="grid3" id="pg"></div>
+  <div class="box" style="margin-top:28px"><h3>Last 30 days report</h3><p class="note" style="margin:0 0 14px">PDF with contests taken, problems solved and the hardest (highest-rated) problem per member.</p><button class="pill solid" id="rep">⬇ Generate PDF report</button></div></div>`;
 function prInit(){
   const draw=()=>{$('#pg').innerHTML=D.members.map((m,i)=>({m,i})).filter(r=>S.old||r.m.group==='current').map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b>${esc(m.name)}</b><small>${total(m)} solved ${m.group==='old'?'· old':''}</small><div class="chips">${Object.keys(m.data).map(p=>`<span class="chip">${LBL[p]}</span>`).join('')||'<small>No handles</small>'}</div></div>`).join('')};
   $('#old').onchange=e=>{S.old=e.target.checked;draw()};
+  $('#rep').onclick=report;
   $('#pg').onclick=e=>{const c=e.target.closest('.pc');if(c)location.hash='#/profile/'+c.dataset.i};draw();
+}
+async function report(){
+  const b=$('#rep');b.disabled=true;b.textContent='Building PDF…';
+  try{
+    if(!window.jspdf)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+    const now=Date.now(),from=now-30*864e5,fk=key(new Date(from)),past=(D.contests?.past||[]).filter(c=>c.start>=from&&c.start<=now);
+    const rows=D.members.filter(m=>S.old||m.group==='current').map(m=>{let solved=0;
+      for(const d of Object.values(m.data))for(const[k,n]of Object.entries(d.days||{}))if(k>=fk)solved+=n;
+      return{name:m.name,solved,contests:past.filter(c=>m.data[c.p]?.contests?.[c.id]?.att).length,top:m.data.cf?.top}})
+      .sort((a,b)=>b.solved-a.solved||b.contests-a.contests);
+    const best=rows.filter(r=>r.top).sort((a,b)=>b.top.r-a.top.r)[0],sum=k=>rows.reduce((s,r)=>s+r[k],0);
+    const doc=new window.jspdf.jsPDF(),L=d=>new Date(d).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'});
+    doc.setFontSize(20);doc.text('CoDeC - 30 Day Report',14,20);
+    doc.setFontSize(10);doc.setTextColor(110);doc.text(L(from)+' - '+L(now)+'   |   data updated '+(D.updated?L(D.updated):'-'),14,27);doc.setTextColor(0);
+    doc.setFontSize(12);
+    [`Members covered: ${rows.length}`,`Contests held (tracked): ${past.length}  |  member participations: ${sum('contests')}`,`Problems solved / submissions: ${sum('solved')}`,
+     `Most rated problem: ${best?`${best.top.n} (${best.top.r}) by ${best.name}`:'- (appears after next data refresh)'}`].forEach((x,i)=>doc.text(x,14,40+i*8));
+    let y=82;const head=()=>{doc.setFontSize(10);doc.setFont(undefined,'bold');doc.text('#',14,y);doc.text('Name',24,y);doc.text('Contests',100,y);doc.text('Solved',128,y);doc.text('Hardest problem (CF)',150,y);doc.setFont(undefined,'normal');y+=3;doc.line(14,y,196,y);y+=6};head();
+    rows.forEach((r,i)=>{if(y>280){doc.addPage();y=20;head()}
+      doc.text(String(i+1),14,y);doc.text(r.name.slice(0,34),24,y);doc.text(String(r.contests),100,y);doc.text(String(r.solved),128,y);doc.text(r.top?`${r.top.n.slice(0,22)} (${r.top.r})`:'-',150,y);y+=7});
+    doc.setFontSize(8);doc.setTextColor(110);doc.text('Solved = Codeforces accepted problems + LeetCode/CodeChef daily submissions. Hardest problem is Codeforces only.',14,Math.min(y+8,290));
+    doc.save('codec-30-day-report.pdf');b.textContent='⬇ Generate PDF report';
+  }catch(e){b.textContent='Failed - retry'}
+  b.disabled=false;
 }
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const lv=n=>n?n<2?1:n<4?2:n<7?3:4:0;
