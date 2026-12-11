@@ -179,19 +179,29 @@ function ctPage(){
 }
 function ctInit(){
   $('#rf').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Refreshing…';
-    try{D=await (await fetch('data.json?t='+Date.now(),{cache:'no-store'})).json();route()}
-    catch{b.textContent='Failed – retry';b.disabled=false}};
+    try{
+      const stamp=Date.now();
+      const [d,config]=await Promise.all([
+        fetch('data.json?t='+stamp,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json refresh failed');return r.json()}),
+        fetch('members-updated-final.json?t='+stamp,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('members config refresh failed');return r.json()})
+      ]);
+      const byName=new Map((d.members||[]).map(m=>[m.name,m]));
+      const ordered=config.map(c=>({...byName.get(c.name),...c,data:byName.get(c.name)?.data||{}})).filter(m=>m.name);
+      const configured=new Set(config.map(c=>c.name));
+      D={...d,members:[...ordered,...(d.members||[]).filter(m=>!configured.has(m.name))]};
+      route();
+    }catch(err){console.warn('Contest refresh failed:',err);b.textContent='Failed – retry';b.disabled=false}};
   const C=D.contests;
   $('#up').onclick=e=>{const l=e.target.closest('li');if(l)window.open(C.upcoming[+l.dataset.u].url,'_blank','noopener')};
   $('#past').onclick=e=>{const l=e.target.closest('li');if(l)openC(C.past[+l.dataset.c])};
 }
 function openC(c){
-  const rows=D.members.filter(m=>m.handles[c.p]&&m.group==='current').map(m=>({m,r:m.data[c.p]?.contests?.[c.id],bad:!m.data[c.p]}))
+  const rows=D.members.filter(m=>m.handles?.[c.p]).map(m=>({m,r:m.data?.[c.p]?.contests?.[c.id],bad:!m.data?.[c.p]}))
    .sort((a,b)=>(!!b.r-!!a.r)||((b.r?.solved??-1)-(a.r?.solved??-1))||((a.r?.rank??1e9)-(b.r?.rank??1e9)));
   const n=rows.filter(x=>x.r).length;
   $('#dbody').innerHTML=`<h2>${esc(c.name)}</h2><div class="mu" style="font-size:14px">${NAME[c.p]} · ${fmt(c.start)} · <a href="${c.url}" target="_blank" rel="noopener">Open contest ↗</a></div>
   <div class="st" style="margin:14px 0"><b>${n} <span class="mu" style="font-size:16px">of ${rows.length} members participated</span></b></div>
-  <ul class="l">${rows.map((x,k)=>`<li style="cursor:default"><span class="rk">${x.r?k+1:'–'}</span><span class="nm">${esc(x.m.name)}<small>${x.r?'Participated'+(x.r.rank?` · rank ${x.r.rank}`:''):x.bad?'Data unavailable':'Did not participate'}</small></span><b class="v">${x.r?(x.r.solved==null?'✓':x.r.solved+(x.r.total?'/'+x.r.total:'')):'–'}</b></li>`).join('')}</ul>
+  <ul class="l">${rows.map((x,k)=>`<li style="cursor:default"><span class="rk">${x.r?k+1:'–'}</span><span class="nm"><span class="name-rating" style="${nameStyle(x.m)}">${esc(x.m.name)}</span> ${x.m.designation&&x.m.designation.trim().toLowerCase()!=='member'?designationBadge(x.m):''}<small>${x.m.group==='old'?'Old member · ':''}${x.r?'Participated'+(x.r.rank?` · rank ${x.r.rank}`:''):x.bad?'Data unavailable':'Did not participate'}</small></span><b class="v">${x.r?(x.r.solved==null?'✓':x.r.solved+(x.r.total?'/'+x.r.total:'')):'–'}</b></li>`).join('')}</ul>
   <div class="note">${c.p==='cc'?'CodeChef only shows rated-contest participation (✓), not problems solved.':'Right column = problems solved in the contest.'}</div>`;
   dlg.showModal();
 }
@@ -307,6 +317,22 @@ function route(){
   else{a.innerHTML=home();typer()}
 }
 addEventListener('hashchange',route);
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;route()})
- .catch(()=>$('#app').innerHTML='<div class="page"><p class="mu">No data.json yet — run: node scripts/fetch-data.mjs</p></div>');
+// Load computed ratings/activity from data.json, then overlay member order and
+// presentation metadata from members-updated-final.json without losing stats.
+Promise.all([
+  fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json not found');return r.json()}),
+  fetch('members-updated-final.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('members-updated-final.json not found');return r.json()})
+]).then(([d,config])=>{
+  const byName=new Map((d.members||[]).map(m=>[m.name,m]));
+  const ordered=config.map(c=>({...byName.get(c.name),...c,data:byName.get(c.name)?.data||{}}))
+    .filter(m=>m.name);
+  const configured=new Set(config.map(c=>c.name));
+  D={...d,members:[...ordered,...(d.members||[]).filter(m=>!configured.has(m.name))]};
+  route();
+}).catch(err=>{
+  // Fall back to the generated data if the settings JSON has not been deployed yet.
+  fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;route()})
+    .catch(()=>$('#app').innerHTML='<div class="page"><p class="mu">Could not load data.json. Check that it is deployed beside index.html.</p></div>');
+  console.warn('Member settings were not applied:',err);
+});
 </script></body></html>
