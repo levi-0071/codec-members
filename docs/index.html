@@ -63,6 +63,10 @@ ul.l li:last-child{border:0}ul.l li:hover{background:var(--h0)}
 .pc{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;cursor:pointer;transition:.2s}.pc:hover{border-color:#fff8;transform:translateY(-3px)}
 .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#6e6e78);color:#000;font-weight:600;font-size:18px;margin-bottom:12px}
 .pc b{display:block;font-weight:500}.pc .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.name-rating{transition:color .2s ease}
+.profile-sort{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.profile-sort select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:9px 14px;font:inherit}
+
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
 .st{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}.st b{font-size:30px;font-weight:500;display:block;line-height:1.1}.st small{display:block}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-top:14px}.box h3{margin:0 0 12px;font-weight:500;font-size:17px}
@@ -93,6 +97,11 @@ const URLS={cf:h=>'https://codeforces.com/profile/'+h,lc:h=>'https://leetcode.co
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let D,S={sort:'solved',plat:'all',old:false};
 const total=m=>Object.values(m.data).reduce((s,x)=>s+(x.solved||0),0);
+const highestRating=m=>Math.max(0,...Object.values(m.data||{}).map(d=>Number(d.rating)||0));
+const ratingColor=r=>r>=3000?'#ff3333':r>=2400?'#ff0000':r>=2100?'#ff8c00':r>=1900?'#aa00aa':r>=1600?'#0000ff':r>=1400?'#03a89e':r>=1200?'#008000':'#808080';
+const nameStyle=m=>['Vishesh Jain','Himani Malavia'].includes(m.name)?'color:#f5c542':`color:${ratingColor(highestRating(m))}`;
+const isFeatured=m=>['Vishesh Jain','Himani Malavia'].includes(m.name);
+
 const fmt=t=>new Date(t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
 const dur=m=>m>=60?+(m/60).toFixed(1)+'h':m+'m';
 const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
@@ -130,13 +139,13 @@ const chip=(p,d)=>`<span class="chip">${LBL[p]} <b>${d.solved??'–'}</b>${d.rat
 const lbPage=()=>`<div class="page"><h1 class="t">Leaderboard</h1><p class="sub">Ranked by problems solved or rating across Codeforces, LeetCode and CodeChef.</p>
   <div class="bar"><div class="seg" id="sort"><button data-s="solved">Problems solved</button><button data-s="rating">Rating</button></div>
   <div class="seg" id="plat"><button data-p="all">All</button><button data-p="cf">Codeforces</button><button data-p="lc">LeetCode</button><button data-p="cc">CodeChef</button></div>
-  <label class="sw"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label></div><ul class="l" id="list"></ul></div>`;
+  <label class="sw"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include Members</label></div><ul class="l" id="list"></ul></div>`;
 function lbInit(){
   const draw=()=>{
     $('[data-p=all]').hidden=S.sort==='rating';if(S.sort==='rating'&&S.plat==='all')S.plat='cf';
     setOn('#sort','s',S.sort);setOn('#plat','p',S.plat);
     const rows=D.members.map((m,i)=>({m,i,v:val(m)})).filter(r=>(S.old||r.m.group==='current')&&r.v!=null).sort((a,b)=>b.v-a.v);
-    $('#list').innerHTML=rows.map((r,k)=>`<li data-i="${r.i}"><span class="rk">${['🥇','🥈','🥉'][k]||k+1}</span><span class="nm">${esc(r.m.name)} ${r.m.group==='old'?'<i>old</i>':''}<small>${Object.entries(r.m.data).map(([p,d])=>chip(p,d)).join('')}</small></span><b class="v">${r.v}</b></li>`).join('')||'<p class="mu" style="padding:16px">No data for this view.</p>';
+    $('#list').innerHTML=rows.map((r,k)=>`<li data-i="${r.i}"><span class="rk">${['🥇','🥈','🥉'][k]||k+1}</span><span class="nm"><span class="name-rating" style="${nameStyle(r.m)}">${esc(r.m.name)}</span> ${r.m.group==='old'?'<i>Members</i>':'<i>New members</i>'}<small>${Object.entries(r.m.data).map(([p,d])=>chip(p,d)).join('')}</small></span><b class="v">${r.v}</b></li>`).join('')||'<p class="mu" style="padding:16px">No data for this view.</p>';
   };
   $('#sort').onclick=e=>{if(e.target.dataset.s){S.sort=e.target.dataset.s;draw()}};
   $('#plat').onclick=e=>{if(e.target.dataset.p){S.plat=e.target.dataset.p;draw()}};
@@ -174,11 +183,23 @@ function openC(c){
 
 /* PROFILES */
 const prPage=()=>`<div class="page"><h1 class="t">Profiles</h1><p class="sub">Everyone in CoDeC. Tap a profile for their heatmap, contests and problem breakdown.</p>
-  <div class="bar"><label class="sw" style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label></div><div class="grid3" id="pg"></div>
+  <div class="bar"><label class="sw" style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include Members</label><div class="profile-sort"><label for="profileSort">Sort by</label><select id="profileSort"><option value="default">Default order</option><option value="rating">Highest rating</option></select></div></div><div class="grid3" id="pg"></div>
   <div class="box" style="margin-top:28px"><h3>Last 30 days report</h3><p class="note" style="margin:0 0 14px">PDF with contests taken, problems solved and the hardest (highest-rated) problem per member.</p><button class="pill solid" id="rep">⬇ Generate PDF report</button></div></div>`;
 function prInit(){
-  const draw=()=>{$('#pg').innerHTML=D.members.map((m,i)=>({m,i})).filter(r=>S.old||r.m.group==='current').map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b>${esc(m.name)}</b><small>${total(m)} solved ${m.group==='old'?'· old':''}</small><div class="chips">${Object.keys(m.data).map(p=>`<span class="chip">${LBL[p]}</span>`).join('')||'<small>No handles</small>'}</div></div>`).join('')};
+  let sortMode='default';
+  const draw=()=>{
+    let rows=D.members.map((m,i)=>({m,i})).filter(r=>S.old||r.m.group==='current');
+    if(sortMode==='rating'){
+      // Keep Himani and Vishesh in their original visible slots; sort all other slots by rating.
+      const fixed=new Map(rows.map((r,k)=>isFeatured(r.m)?[k,r]:null).filter(Boolean));
+      const movable=rows.filter(r=>!isFeatured(r.m)).sort((a,b)=>highestRating(b.m)-highestRating(a.m));
+      let cursor=0;
+      rows=rows.map((r,k)=>fixed.has(k)?fixed.get(k):movable[cursor++]);
+    }
+    $('#pg').innerHTML=rows.map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}</b><small>${total(m)} solved ${m.group==='old'?'· Members':'· New members'}</small><div class="chips">${Object.keys(m.data).map(p=>`<span class="chip">${LBL[p]}</span>`).join('')||'<small>No handles</small>'}</div></div>`).join('');
+  };
   $('#old').onchange=e=>{S.old=e.target.checked;draw()};
+  $('#profileSort').onchange=e=>{sortMode=e.target.value;draw()};
   $('#rep').onclick=report;
   $('#pg').onclick=e=>{const c=e.target.closest('.pc');if(c)location.hash='#/profile/'+c.dataset.i};draw();
 }
@@ -233,7 +254,7 @@ function profile(i){
   const contests=ps.reduce((s,p)=>s+(m.data[p].contestCount||0),0),hasC=ps.some(p=>m.data[p].contestCount!=null);
   const best=Math.max(0,...ps.map(p=>m.data[p].rating||0));
   let h=`<div class="page"><a class="back" href="#/profiles">← All profiles</a>
-  <div style="display:flex;gap:16px;align-items:center"><div class="av" style="width:68px;height:68px;font-size:26px;margin:0">${ini(m.name)}</div><div><h1 class="t" style="font-size:38px;margin:0">${esc(m.name)}</h1><span class="mu">${m.group==='old'?'Alumni':'Current member'}</span></div></div>
+  <div style="display:flex;gap:16px;align-items:center"><div class="av" style="width:68px;height:68px;font-size:26px;margin:0">${ini(m.name)}</div><div><h1 class="t name-rating" style="font-size:38px;margin:0;${nameStyle(m)}">${esc(m.name)}</h1><span class="mu">${m.group==='old'?'Members':'New members'}</span></div></div>
   <div class="stats"><div class="st"><small>Problems solved</small><b>${total(m)}</b></div><div class="st"><small>Contests given</small><b>${hasC?contests:'–'}</b></div><div class="st"><small>Best rating</small><b>${best||'–'}</b></div>
   ${ps.map(p=>{const d=m.data[p];return `<div class="st"><small>${NAME[p]}</small><b>${d.solved??'–'}</b><small>${d.rating?'Rating '+d.rating+(d.max?' (max '+d.max+')':''):'Unrated'}${d.contestCount!=null?' · '+d.contestCount+' contests':''}</small><a class="mu" style="font-size:12px" href="${URLS[p](m.handles[p])}" target="_blank" rel="noopener">Open profile ↗</a></div>`}).join('')}</div>
   ${Object.entries(m.errors).map(([p,e])=>`<div class="note" style="color:#d4a24c">${NAME[p]}: ${esc(e)}</div>`).join('')}
