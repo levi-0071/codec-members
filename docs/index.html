@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Outfit,system-
 background-image:radial-gradient(ellipse at 50% 120%,#1b1b20 0,transparent 55%)}
 a{color:inherit}.mu,small{color:var(--mu)}
 header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:36px;padding:18px 4vw;background:linear-gradient(#050506e6,#0500);backdrop-filter:blur(6px)}
-.logo{font-size:30px;font-weight:500;letter-spacing:-1px;text-decoration:none}
+.logo{font-size:30px;font-weight:500;letter-spacing:-1px;text-decoration:none;display:inline-flex;align-items:center;gap:10px}.logo svg{width:44px;height:37px;flex:none}
 nav{display:flex;gap:30px;flex:1}nav a{text-decoration:none;color:var(--mu);padding:6px 0;border-bottom:2px solid transparent;font-size:15px}
 nav a:hover{color:var(--tx)}nav a.on{color:#fff;border-color:#fff}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #fff9;color:#fff;background:none;border-radius:99px;padding:11px 24px;font:500 15px Outfit,sans-serif;text-decoration:none;cursor:pointer}
@@ -88,7 +88,7 @@ dialog{width:min(640px,94vw);border:1px solid var(--bd);border-radius:20px;backg
 @media(max-width:760px){nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#050506;padding:8px 4vw 16px;border-bottom:1px solid var(--bd)}nav.open{display:flex}nav a{padding:12px 0}.burger{display:block;margin-left:auto}header{gap:14px}header .pill{padding:8px 16px}
 .rock,.logo3d{opacity:.35}.rock{left:5%;width:90vw}.logo3d{--lw:75vw;top:42%;right:-10vw}.hero h1{letter-spacing:-3px}.glass{flex-wrap:wrap}}
 </style></head><body>
-<header><a class="logo" href="#/">CoDeC</a>
+<header><a class="logo" href="#/"><svg viewBox="290 120 920 770" fill="none" stroke="#fff" stroke-width="115" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M750 200 440 490 670 665"/><path d="M850 330 1080 500 790 810"/></svg>CoDeC</a>
 <nav id="nav"><a href="#/" data-r="">Home</a><a href="#/leaderboard" data-r="leaderboard">Leaderboard</a><a href="#/contests" data-r="contests">Contests</a><a href="#/profiles" data-r="profiles">Profiles</a><a href="#/about" data-r="about">About</a></nav>
 <a class="pill" href="https://chat.whatsapp.com/F1tvFSfnN5W3qKbzyorM5b" target="_blank" rel="noopener">Join Us →</a><button class="burger" onclick="nav.classList.toggle('open')">☰</button></header>
 <main id="app"></main>
@@ -158,7 +158,7 @@ const chip=(p,d)=>`<span class="chip">${LBL[p]} <b>${d.solved??'–'}</b>${d.rat
 const lbPage=()=>`<div class="page"><h1 class="t">Leaderboard</h1><p class="sub">Platform ratings are color-coded separately. Profile sorting uses your weighted CF-equivalent score.</p>
   <div class="bar"><div class="seg" id="sort"><button data-s="solved">Problems solved</button><button data-s="rating">Rating</button></div>
   <div class="seg" id="plat"><button data-p="all">All</button><button data-p="cf">Codeforces</button><button data-p="lc">LeetCode</button><button data-p="cc">CodeChef</button></div>
-  <label class="sw"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include Members</label></div><ul class="l" id="list"></ul></div>`;
+  <label class="sw"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label></div><ul class="l" id="list"></ul></div>`;
 function lbInit(){
   const draw=()=>{
     $('[data-p=all]').hidden=S.sort==='rating';if(S.sort==='rating'&&S.plat==='all')S.plat='cf';
@@ -212,7 +212,7 @@ function openC(c){
 
 /* PROFILES */
 const prPage=()=>`<div class="page"><h1 class="t">Profiles</h1><p class="sub">Everyone in CoDeC. Platform ratings use separate colors; Highest rating sorts by weighted CF-equivalent score.</p>
-  <div class="bar"><label class="sw" style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include Members</label><div class="profile-sort"><label for="profileSort">Sort by</label><select id="profileSort"><option value="default">Default order</option><option value="rating">Highest rating</option></select></div></div><div class="grid3" id="pg"></div>
+  <div class="bar"><label class="sw" style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label><div class="profile-sort"><label for="profileSort">Sort by</label><select id="profileSort"><option value="default">Default order</option><option value="rating">Highest rating</option></select></div></div><div class="grid3" id="pg"></div>
   <div class="box" style="margin-top:28px"><h3>Last 30 days report</h3><p class="note" style="margin:0 0 14px">PDF with contests taken, problems solved and the hardest (highest-rated) problem per member.</p><button class="pill solid" id="rep">⬇ Generate PDF report</button></div></div>`;
 function prInit(){
   let sortMode='default';
