@@ -26,7 +26,7 @@ h1.t{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;margin:0
 .rule{width:153px;height:1px;background:#555;margin:36px 0 26px}.cc{letter-spacing:.38em;font-size:13px;color:var(--mu);margin-bottom:34px}
 .rock{position:absolute;left:34%;top:3%;width:min(40vw,480px);animation:fl 7s ease-in-out infinite;pointer-events:none}
 .rock .land{height:130px;background:linear-gradient(#26262b,#111);clip-path:polygon(0 30%,8% 20%,22% 28%,40% 12%,60% 26%,78% 14%,92% 24%,100% 30%,92% 55%,80% 70%,68% 86%,54% 100%,44% 84%,30% 76%,16% 62%,6% 50%)}
-.glass{position:relative;z-index:2;display:flex;gap:22px;align-items:center;padding:20px 26px;border:1px solid #ffffff26;border-radius:18px;background:linear-gradient(135deg,#ffffff1f,#ffffff08);backdrop-filter:blur(10px);transform:perspective(700px) rotateY(-4deg) rotateX(4deg);font-size:14px;color:#fff}
+.glass{pointer-events:auto;cursor:pointer;text-decoration:none;position:relative;z-index:2;display:flex;gap:22px;align-items:center;padding:20px 26px;border:1px solid #ffffff26;border-radius:18px;background:linear-gradient(135deg,#ffffff1f,#ffffff08);backdrop-filter:blur(10px);transform:perspective(700px) rotateY(-4deg) rotateX(4deg);font-size:14px;color:#fff}
 .glass div{min-width:0}.glass small{display:block}.glass b{font-size:17px;font-weight:600}.glass .sep{width:1px;align-self:stretch;background:#fff3}.glass .ic{font-size:30px}
 .info{max-width:900px;margin:0 auto;padding:90px 18px 60px;scroll-margin-top:60px}.info .pc{cursor:default}.info .pc:hover{transform:none;border-color:var(--bd)}.info .pc small{display:block;margin-top:6px}
 .connect{text-align:center;margin-top:70px;padding:40px 18px;border:1px solid var(--bd);border-radius:22px;background:var(--card)}.social-icons{display:flex;gap:20px;align-items:center;justify-content:center}
@@ -35,6 +35,14 @@ h1.t{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;margin:0
 .sw{display:inline-flex;align-items:center;gap:10px}.sw input{display:none}.tg{width:42px;height:24px;border-radius:99px;background:var(--h1);position:relative;transition:.2s}.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+.tg{background:#fff}.sw input:checked+.tg::after{left:21px;background:#000}
 @keyframes fl{50%{transform:translateY(-14px)}}
 .logo3d{position:absolute;right:5vw;top:30%;width:min(40vw,520px);filter:drop-shadow(0 0 30px #fff2);animation:fl 9s ease-in-out infinite;pointer-events:none}
+.tools{position:absolute;left:0;right:0;bottom:22px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+.tools a{width:64px;height:64px;display:grid;place-items:center;text-decoration:none;animation:fl 5s ease-in-out infinite;animation-delay:var(--d)}
+.tools a span{width:100%;height:100%;display:grid;place-items:center;border:1px solid #ffffff3a;border-radius:16px;background:linear-gradient(135deg,#ffffff1f,#ffffff08);backdrop-filter:blur(6px);color:#fff;font-size:15px;animation:sp 6s linear infinite;animation-delay:var(--d);transition:.2s}
+.tools a span{font-family:ui-monospace,Consolas,monospace;background:#0a0a0c;border-color:#ffffff55}.tools a span b::after{content:"_";animation:bl 1s steps(1) infinite}
+.term{position:absolute;left:0;right:0;bottom:104px;text-align:center;font:15px ui-monospace,Consolas,monospace;color:#d4d4d8}.term i{display:inline-block;width:8px;height:16px;background:#fff;vertical-align:-3px;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tools a:hover span{border-color:#fff;background:#ffffff26}
+@keyframes sp{to{transform:rotateY(360deg)}}
 .scroll{position:absolute;left:50%;bottom:26px;translate:-50% 0;width:34px;height:52px;border:1px solid #fff9;border-radius:12px;display:grid;place-items:center;text-decoration:none;font-size:14px;background:#000}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .seg{display:flex;border:1px solid var(--bd);border-radius:99px;padding:3px;background:var(--card);flex-wrap:wrap}
@@ -90,15 +98,15 @@ function home(){
   const top=D.members.filter(m=>m.group==='current').map(m=>({m,t:total(m)})).sort((a,b)=>b.t-a.t)[0];
   const up=(D.contests?.upcoming||[])[0];
   return `<section class="hero">
-  <div class="rock"><div class="glass" style="margin-bottom:-30px">
-    <span class="ic">📅</span><div><small>Upcoming Contest</small><b>${up?esc(up.name.length>24?up.name.slice(0,24)+'…':up.name):'None'}</b><small>${up?new Date(up.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):''}</small></div></div>
+  <div class="rock"><a class="glass" href="#/contests" style="margin-bottom:-30px">
+    <span class="ic">📅</span><div><small>Upcoming Contest</small><b>${up?esc(up.name.length>24?up.name.slice(0,24)+'…':up.name):'None'}</b><small>${up?new Date(up.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):''}</small></div></a>
     <div class="land"></div></div>
   <svg class="logo3d" viewBox="0 0 400 300" fill="none"><ellipse cx="200" cy="170" rx="165" ry="62" transform="rotate(-22 200 170)" stroke="#fff" stroke-width="5" stroke-dasharray="330 400"/><ellipse cx="200" cy="170" rx="190" ry="80" transform="rotate(-22 200 170)" stroke="#ffffff22"/>
   <path d="M135 105 70 160l65 55 20-18-45-37 45-37zM265 105l65 55-65 55-20-18 45-37-45-37zM215 80 175 240h25l40-160z" fill="#ddd"/><path d="M345 70l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#fff"/></svg>
   <h1>CoDeC</h1><p class="tag">CoDeC isn’t just a coding club.<br>It’s a club of <b>problem solvers.</b></p>
   <div class="rule"></div><div class="cc">CODE &nbsp;•&nbsp; COMPETE &nbsp;•&nbsp; COLLABORATE</div>
   <div><a class="pill solid" href="#/leaderboard">Explore More →</a></div>
-  <a class="scroll" href="#info">↓</a></section>
+  <div class="term">$ <span id="ty"></span><i></i></div><div class="tools"><a href="https://codeforces.com" target="_blank" rel="noopener" title="Codeforces" style="--d:0.0s"><span><svg viewBox="0 0 24 24" width="30" height="30"><rect x="2" y="9" width="5" height="12" rx="1" fill="#f7c948"/><rect x="9.500" y="3" width="5" height="18" rx="1" fill="#3b82f6"/><rect x="17" y="12" width="5" height="9" rx="1" fill="#ef4444"/></svg></span></a><a href="https://leetcode.com" target="_blank" rel="noopener" title="LeetCode" style="--d:3.2s"><span><b>LC</b></span></a><a href="https://www.codechef.com" target="_blank" rel="noopener" title="CodeChef" style="--d:0.8s"><span><b>CC</b></span></a><a href="https://atcoder.jp" target="_blank" rel="noopener" title="AtCoder" style="--d:1.6s"><span><b>AC</b></span></a><a href="https://cses.fi" target="_blank" rel="noopener" title="CSES" style="--d:2.4000000000000004s"><span><b>CSES</b></span></a></div></section>
   <section class="info" id="info"><h2>Why competitive coding?</h2><p class="sub">Coding is more than syntax — it's how you think.</p>
   <div class="grid3"><div class="pc"><b>🧩 Problem solving</b><small>Break big problems into small, solvable pieces and build logic that scales.</small></div>
   <div class="pc"><b>⚡ Data structures & algorithms</b><small>Arrays, graphs, DP and more — the toolkit behind every efficient program.</small></div>
@@ -224,6 +232,8 @@ function profInit(i){
 
 /* ABOUT + ROUTER */
 const about=()=>`<div class="page"><h1 class="t">About</h1><p class="sub">Code · Compete · Collaborate</p><div class="box" style="line-height:1.7">CoDeC isn’t just a coding club — it’s a club of problem solvers. This dashboard tracks every member’s progress on Codeforces, LeetCode and CodeChef and refreshes automatically every six hours.<br><br><a href="https://github.com/levi-0071/codec-members" target="_blank" rel="noopener">View the source on GitHub ↗</a></div></div>`;
+let TT;function typer(){clearTimeout(TT);const P=['./solve --daily','git commit -m "AC ✔"','codeforces --contest live','while(!AC) retry();','./compete --collaborate'];let p=0,c=0,d=0;const el=$('#ty');
+  (function t(){if(!el||!el.isConnected)return;const w=P[p];c+=d?-1:1;el.textContent=w.slice(0,c);let ms=d?30:70;if(!d&&c===w.length){d=1;ms=1400}else if(d&&!c){d=0;p=(p+1)%P.length;ms=300}TT=setTimeout(t,ms)})()}
 function route(){
   if(!D)return;nav.classList.remove('open');
   const [r,arg]=location.hash.replace(/^#\/?/,'').split('/'),a=$('#app');scrollTo(0,0);
@@ -233,7 +243,7 @@ function route(){
   else if(r==='profiles'){a.innerHTML=prPage();prInit()}
   else if(r==='profile'){a.innerHTML=profile(+arg);profInit(+arg)}
   else if(r==='about')a.innerHTML=about();
-  else a.innerHTML=home();
+  else{a.innerHTML=home();typer()}
 }
 addEventListener('hashchange',route);
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;route()})
