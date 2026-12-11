@@ -1,254 +1,254 @@
 [
- {
-  "name": "Hrushal Nikhare",
-  "group": "current",
-  "handles": {
-   "cf": "prototypepilot01"
+  {
+    "name": "Hrushal Nikhare",
+    "group": "current",
+    "handles": {
+      "cf": "prototypepilot01"
+    }
+  },
+  {
+    "name": "Nakshatra Kakani",
+    "group": "current",
+    "handles": {
+      "cf": "ineedhelpseriously",
+      "cc": "ineedhelp",
+      "lc": "ineedhelpseriously"
+    }
+  },
+  {
+    "name": "Krishna Vithlani",
+    "group": "current",
+    "handles": {
+      "cf": "vithlanikrishna"
+    }
+  },
+  {
+    "name": "Eshkol Dsouza",
+    "group": "current",
+    "handles": {
+      "cf": "Eshkol_Dsouza",
+      "cc": "eshkol100"
+    }
+  },
+  {
+    "name": "Aditi Dhondge",
+    "group": "current",
+    "handles": {
+      "cf": "Aditi_dhondge"
+    }
+  },
+  {
+    "name": "Sanjana Pandharkar",
+    "group": "current",
+    "handles": {
+      "cf": "Sanjana_Pandharkar",
+      "cc": "sanjana_1369"
+    }
+  },
+  {
+    "name": "Anishka Dey",
+    "group": "current",
+    "handles": {
+      "cf": "anishka.dey",
+      "cc": "anishka_dey"
+    }
+  },
+  {
+    "name": "Lakshya Sharma",
+    "group": "current",
+    "handles": {}
+  },
+  {
+    "name": "Aman Patel",
+    "group": "current",
+    "handles": {
+      "cf": "Blazy_Snow",
+      "cc": "mitwpu_6846"
+    }
+  },
+  {
+    "name": "Soumya More",
+    "group": "current",
+    "handles": {
+      "cf": "soumyamore221"
+    }
+  },
+  {
+    "name": "Aman Singh Tomar",
+    "group": "current",
+    "handles": {
+      "cf": "Aman772005",
+      "cc": "clean_vista_25",
+      "lc": "Aman_Singh_77"
+    }
+  },
+  {
+    "name": "Harshal Ugale",
+    "group": "old",
+    "handles": {
+      "lc": "Harshal_Ugale05"
+    }
+  },
+  {
+    "name": "Mahek Shukla",
+    "group": "old",
+    "handles": {
+      "cf": "Mahek-Technophile"
+    }
+  },
+  {
+    "name": "vallabh Kavi",
+    "group": "old",
+    "handles": {
+      "cf": "AstroVall_02",
+      "lc": "AstroVall_02"
+    }
+  },
+  {
+    "name": "Karan",
+    "group": "old",
+    "handles": {
+      "cf": "karanw330",
+      "lc": "pUH5KueiJ3"
+    }
+  },
+  {
+    "name": "Avani Varma",
+    "group": "old",
+    "handles": {
+      "cf": "avanicodes",
+      "cc": "avanicodes",
+      "lc": "avazeecodes"
+    }
+  },
+  {
+    "name": "Aviraj Sinha",
+    "group": "old",
+    "handles": {
+      "lc": "Aviraj_Sinha"
+    }
+  },
+  {
+    "name": "Charvi Gandhi",
+    "group": "old",
+    "handles": {
+      "cc": "charvig_10"
+    }
+  },
+  {
+    "name": "Aditya sarode",
+    "group": "old",
+    "handles": {
+      "cc": "adix241"
+    }
+  },
+  {
+    "name": "Vedant Made",
+    "group": "old",
+    "handles": {
+      "lc": "VedReddy2006"
+    }
+  },
+  {
+    "name": "Shivani Salunkhe",
+    "group": "old",
+    "handles": {
+      "lc": "shivani_salunkhe26"
+    }
+  },
+  {
+    "name": "Aishi Srivastav",
+    "group": "old",
+    "handles": {
+      "cf": "aishi.srivastava123",
+      "cc": "ais_sriva",
+      "lc": "AishiS"
+    }
+  },
+  {
+    "name": "Rupam",
+    "group": "old",
+    "handles": {
+      "cf": "Rextron"
+    }
+  },
+  {
+    "name": "Tanvi Hardas",
+    "group": "old",
+    "handles": {
+      "cf": "tanvihardas"
+    }
+  },
+  {
+    "name": "Aayush Jaiswal",
+    "group": "old",
+    "handles": {
+      "cf": "Law_creator"
+    }
+  },
+  {
+    "name": "Shivam Shirsat",
+    "group": "old",
+    "handles": {}
+  },
+  {
+    "name": "Atharva Mahadik",
+    "group": "old",
+    "handles": {
+      "cf": "atharva._21",
+      "lc": "WXXyDbkIPy"
+    }
+  },
+  {
+    "name": "Abhinandan Singh",
+    "group": "old",
+    "handles": {
+      "cf": "ladaka_tayaara",
+      "cc": "ladaka_tayaara",
+      "lc": "ladaka_tayaara"
+    }
+  },
+  {
+    "name": "Lohitaksh",
+    "group": "old",
+    "handles": {
+      "cf": "lohitakshb"
+    }
+  },
+  {
+    "name": "Harshvardhan Rathod",
+    "group": "old",
+    "handles": {
+      "cf": "Harshvardhan_Rathod",
+      "cc": "happiocrz_007",
+      "lc": "HarshvardhanRathod"
+    }
+  },
+  {
+    "name": "Rugved Dusane",
+    "group": "old",
+    "handles": {
+      "cf": "levi-003",
+      "cc": "levi_003",
+      "lc": "levi-007"
+    }
+  },
+  {
+    "name": "Vishesh Jain",
+    "group": "old",
+    "handles": {
+      "cf": "vishesh_codes",
+      "cc": "v_coder_25",
+      "lc": "Visheshhhhhh"
+    }
+  },
+  {
+    "name": "Himani Malavia",
+    "group": "old",
+    "handles": {
+      "cf": "chiccoderr",
+      "cc": "chiccoderr",
+      "lc": "chiccoderr"
+    }
   }
- },
- {
-  "name": "Nakshatra Kakani",
-  "group": "current",
-  "handles": {
-   "cf": "ineedhelpseriously",
-   "cc": "ineedhelp",
-   "lc": "ineedhelpseriously"
-  }
- },
- {
-  "name": "Krishna Vithlani",
-  "group": "current",
-  "handles": {
-   "cf": "vithlanikrishna"
-  }
- },
- {
-  "name": "Eshkol Dsouza",
-  "group": "current",
-  "handles": {
-   "cf": "Eshkol_Dsouza",
-   "cc": "eshkol100"
-  }
- },
- {
-  "name": "Aditi Dhondge",
-  "group": "current",
-  "handles": {
-   "cf": "Aditi_dhondge"
-  }
- },
- {
-  "name": "Sanjana Pandharkar",
-  "group": "current",
-  "handles": {
-   "cf": "Sanjana_Pandharkar",
-   "cc": "sanjana_1369"
-  }
- },
- {
-  "name": "Anishka Dey",
-  "group": "current",
-  "handles": {
-   "cf": "anishka.dey",
-   "cc": "anishka_dey"
-  }
- },
- {
-  "name": "Lakshya Sharma",
-  "group": "current",
-  "handles": {}
- },
- {
-  "name": "Aman Patel",
-  "group": "current",
-  "handles": {
-   "cf": "Blazy_Snow",
-   "cc": "mitwpu_6846"
-  }
- },
- {
-  "name": "Soumya More",
-  "group": "current",
-  "handles": {
-   "cf": "soumyamore221"
-  }
- },
- {
-  "name": "Aman Singh Tomar",
-  "group": "current",
-  "handles": {
-   "cf": "Aman772005",
-   "cc": "clean_vista_25",
-   "lc": "Aman_Singh_77"
-  }
- },
- {
-  "name": "Harshal Ugle",
-  "group": "old",
-  "handles": {
-   "lc": "Harshal_Ugale05"
-  }
- },
- {
-  "name": "Mahek Shukla",
-  "group": "old",
-  "handles": {
-   "cf": "Mahek-Technophile"
-  }
- },
- {
-  "name": "vallabh Kavi",
-  "group": "old",
-  "handles": {
-   "cf": "AstroVall_02",
-   "lc": "AstroVall_02"
-  }
- },
- {
-  "name": "Karan",
-  "group": "old",
-  "handles": {
-   "cf": "karanw330",
-   "lc": "pUH5KueiJ3"
-  }
- },
- {
-  "name": "Avni Verma",
-  "group": "old",
-  "handles": {
-   "cf": "avanicodes",
-   "cc": "avanicodes",
-   "lc": "avazeecodes"
-  }
- },
- {
-  "name": "Aviraj Sinha",
-  "group": "old",
-  "handles": {
-   "lc": "Aviraj_Sinha"
-  }
- },
- {
-  "name": "charvi handhi",
-  "group": "old",
-  "handles": {
-   "cc": "charvig_10"
-  }
- },
- {
-  "name": "Aditya sarode",
-  "group": "old",
-  "handles": {
-   "cc": "adix241"
-  }
- },
- {
-  "name": "Vedant Made",
-  "group": "old",
-  "handles": {
-   "lc": "VedReddy2006"
-  }
- },
- {
-  "name": "Shivani Saluke",
-  "group": "old",
-  "handles": {
-   "lc": "shivani_salunkhe26"
-  }
- },
- {
-  "name": "Aishi Shrivastav",
-  "group": "old",
-  "handles": {
-   "cf": "aishi.srivastava123",
-   "cc": "ais_sriva",
-   "lc": "AishiS"
-  }
- },
- {
-  "name": "Rupam",
-  "group": "old",
-  "handles": {
-   "cf": "Rextron"
-  }
- },
- {
-  "name": "Tanvi Hardas",
-  "group": "old",
-  "handles": {
-   "cf": "tanvihardas"
-  }
- },
- {
-  "name": "Aayush Jaiswal",
-  "group": "old",
-  "handles": {
-   "cf": "Law_creator"
-  }
- },
- {
-  "name": "Shivam Shirsat",
-  "group": "old",
-  "handles": {}
- },
- {
-  "name": "Atharva Mahadik",
-  "group": "old",
-  "handles": {
-   "cf": "atharva._21",
-   "lc": "WXXyDbkIPy"
-  }
- },
- {
-  "name": "Abhinandan Singh",
-  "group": "old",
-  "handles": {
-   "cf": "ladaka_tayaara",
-   "cc": "ladaka_tayaara",
-   "lc": "ladaka_tayaara"
-  }
- },
- {
-  "name": "Lohitaksh",
-  "group": "old",
-  "handles": {
-   "cf": "lohitakshb"
-  }
- },
- {
-  "name": "Harshvardhan Rathod",
-  "group": "old",
-  "handles": {
-   "cf": "Harshvardhan_Rathod",
-   "cc": "happiocrz_007",
-   "lc": "HarshvardhanRathod"
-  }
- },
- {
-  "name": "Rugved Dusane",
-  "group": "old",
-  "handles": {
-   "cf": "levi-003",
-   "cc": "levi_003",
-   "lc": "levi-007"
-  }
- },
- {
-  "name": "Vishesh Jain",
-  "group": "old",
-  "handles": {
-   "cf": "vishesh_codes",
-   "cc": "v_coder_25",
-   "lc": "Visheshhhhhh"
-  }
- },
- {
-  "name": "Himani Malvia",
-  "group": "old",
-  "handles": {
-   "cf": "chiccoderr",
-   "cc": "chiccoderr",
-   "lc": "chiccoderr"
-  }
- }
 ]
