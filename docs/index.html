@@ -20,12 +20,13 @@ nav a:hover{color:var(--tx)}nav a.on{color:#fff;border-color:#fff}
 main{padding-top:84px}.page{max-width:900px;margin:0 auto;padding:30px 18px 80px}
 h1.t{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;margin:0 0 6px}h2{font-weight:500;margin:0}
 .sub{color:var(--mu);margin:0 0 24px}
-.hero{position:relative;min-height:calc(100vh - 84px);padding:0 4vw;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.hero h1{font-size:clamp(76px,13vw,150px);font-weight:600;letter-spacing:-6px;line-height:.95;margin:0 0 20px;text-shadow:0 0 40px #fff3}
+.hero{position:relative;min-height:calc(100vh - 84px);padding:calc(var(--sh,0px)*2) 4vw 0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero h1{font-size:clamp(76px,13vw,150px);font-weight:600;letter-spacing:-6px;line-height:.95;margin:0;text-shadow:0 0 40px #fff3}
 .tag{font-size:clamp(26px,4vw,48px);font-weight:300;color:#a8a8b0;line-height:1.15;margin:0}.tag b{color:#fff;font-weight:600}
 .rule{width:153px;height:1px;background:#555;margin:36px 0 26px}.cc{letter-spacing:.38em;font-size:13px;color:var(--mu);margin-bottom:34px}
-.rock{position:absolute;left:34%;top:3%;width:min(40vw,480px);animation:fl 7s ease-in-out infinite;pointer-events:none}
-.rock .land{height:130px;background:linear-gradient(#26262b,#111);clip-path:polygon(0 30%,8% 20%,22% 28%,40% 12%,60% 26%,78% 14%,92% 24%,100% 30%,92% 55%,80% 70%,68% 86%,54% 100%,44% 84%,30% 76%,16% 62%,6% 50%)}
+.hname{position:relative;width:fit-content;margin:0 0 20px}
+.rock{position:absolute;left:100%;bottom:100%;margin:0 0 3px -4px;width:min(40vw,480px);pointer-events:none}
+.rock .land{position:absolute;left:0;right:0;top:calc(100% - 30px);height:130px;background:linear-gradient(#26262b,#111);clip-path:polygon(0 30%,8% 20%,22% 28%,40% 12%,60% 26%,78% 14%,92% 24%,100% 30%,92% 55%,80% 70%,68% 86%,54% 100%,44% 84%,30% 76%,16% 62%,6% 50%)}
 .isl{pointer-events:auto;cursor:pointer;text-decoration:none;position:relative;z-index:2;display:block;border:1px solid #ffffff40;border-radius:12px;background:#09090bf5;box-shadow:0 18px 50px #000a;transform:perspective(700px) rotateY(-4deg) rotateX(4deg);font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d4d4d8;overflow:hidden;transition:border-color .2s}
 .isl:hover{border-color:#fffa}
 .isl .tbar{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid #ffffff22;background:#ffffff0d;color:var(--mu);font-size:12px}
@@ -43,7 +44,7 @@ h1.t{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;margin:0
 .social-icons a:hover{color:#888888;transform:translateY(-5px)}
 .sw{display:inline-flex;align-items:center;gap:10px}.sw input{display:none}.tg{width:42px;height:24px;border-radius:99px;background:var(--h1);position:relative;transition:.2s}.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+.tg{background:#fff}.sw input:checked+.tg::after{left:21px;background:#000}
 @keyframes fl{50%{transform:translateY(-14px)}}
-.logo3d{--lw:min(58vw,780px);position:absolute;right:1vw;top:18%;width:var(--lw);mix-blend-mode:screen;pointer-events:none}
+.logo3d{--lw:min(58vw,780px);position:absolute;right:1vw;top:calc(18% + var(--sh,0px));width:var(--lw);mix-blend-mode:screen;pointer-events:none}
 .ascii-logo{display:flex;justify-content:center;align-items:center;overflow:hidden}#asciiOutput{color:#fff;font-family:"Courier New",monospace;font-size:calc(var(--lw)/60.5);line-height:.9;font-weight:600;white-space:pre;text-align:center;margin:0;letter-spacing:0;text-shadow:0 0 5px #fff}
 .tools{position:absolute;left:0;right:0;bottom:22px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
 .tools a{width:64px;height:64px;display:grid;place-items:center;text-decoration:none;animation:fl 5s ease-in-out infinite;animation-delay:var(--d)}
@@ -119,7 +120,7 @@ h1.pn .streak-badge b{position:absolute;left:50%;top:68%;transform:translate(-50
 dialog{width:min(640px,94vw);border:1px solid var(--bd);border-radius:20px;background:var(--card);color:var(--tx);padding:22px}dialog::backdrop{background:#000b}
 .x{float:right;font-size:22px;background:none;border:0;color:#fff;cursor:pointer}
 @media(max-width:760px){nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#050506;padding:8px 4vw 16px;border-bottom:1px solid var(--bd)}nav.open{display:flex}nav a{padding:12px 0}.burger{display:block;margin-left:auto}header{gap:14px}header .pill{padding:8px 16px}
-.pt .hm{display:none}.pt{min-width:0}.profile-sort{margin-left:0}.rock,.logo3d{opacity:.35}.rock{left:5%;width:90vw}.logo3d{--lw:75vw;top:42%;right:-10vw}.hero h1{letter-spacing:-3px}}
+.pt .hm{display:none}.pt{min-width:0}.profile-sort{margin-left:0}.rock,.logo3d{opacity:.35}.hname{position:static}.rock{left:5%;top:3%;bottom:auto;margin:0;width:90vw}.logo3d{--lw:75vw;top:42%;right:-10vw}.hero h1{letter-spacing:-3px}}
 
 /* Miku easter egg */
 .miku-egg{position:fixed;right:2vw;bottom:0;z-index:200;width:min(44vw,260px);pointer-events:none;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.9,.25,1.15)}
@@ -203,10 +204,22 @@ function islandInit(){
     const f=islandFields();set('islName',f.name);set('islMeta',f.meta);set('islCd',f.cd)};
   ISLT=setInterval(tick,1000);
 }
+// Terminal's bottom-left corner sits on the CoDeC heading's top-right corner, so the heading
+// (with the whole text column) and the ASCII art are nudged down together (--sh) when the
+// terminal would otherwise run up under the header. Their relative alignment never changes.
+function fitRock(){
+  const hero=document.querySelector('.hero'),rock=document.querySelector('.rock');if(!hero||!rock)return;
+  hero.style.removeProperty('--sh');
+  if(matchMedia('(max-width:760px)').matches)return;
+  const hr=hero.getBoundingClientRect(),rr=rock.getBoundingClientRect();
+  const need=Math.max(0,Math.ceil(Math.max(12,hr.height*.03)-(rr.top-hr.top)));
+  if(need)hero.style.setProperty('--sh',need+'px');
+}
+addEventListener('resize',fitRock);document.fonts&&document.fonts.ready.then(fitRock);
 function home(){
   const top=D.members.filter(m=>m.group==='current').map(m=>({m,t:total(m)})).sort((a,b)=>b.t-a.t)[0];
   return `<section class="hero">
-  <div class="rock"><a class="isl" id="isl" href="#/contests" style="margin-bottom:-30px">
+  <div class="hname"><div class="rock"><a class="isl" id="isl" href="#/contests">
       <div class="tbar"><i></i><i></i><i></i><span>codec@contests:~</span></div>
       <div class="tbody">
         <div class="ln"><span class="pr">$</span>next-contest --upcoming</div>
@@ -215,8 +228,8 @@ function home(){
         <div class="ln" style="margin-top:6px"><span class="pr">$</span>countdown <span class="cd" id="islCd">${islandFields().cd}</span><i class="cur"></i></div>
       </div></a>
     <div class="land"></div></div>
-  <div class="ascii-logo logo3d" aria-hidden="true"><pre id="asciiOutput"></pre></div>
-  <h1>CoDeC</h1><p class="tag">CoDeC isn’t just a coding club.<br>It’s a club of <b>problem solvers.</b></p>
+  <h1>CoDeC</h1></div>
+  <div class="ascii-logo logo3d" aria-hidden="true"><pre id="asciiOutput"></pre></div><p class="tag">CoDeC isn’t just a coding club.<br>It’s a club of <b>problem solvers.</b></p>
   <div class="rule"></div><div class="cc">CODE &nbsp;•&nbsp; COMPETE &nbsp;•&nbsp; COLLABORATE</div>
   <div><a class="pill solid" href="#/leaderboard">Explore More →</a></div>
   <div class="term">$ <span id="ty"></span><i></i></div></section>
@@ -417,7 +430,7 @@ function route(){
   else if(r==='profiles'){a.innerHTML=prPage();prInit()}
   else if(r==='profile'){a.innerHTML=profile(+arg);profInit(+arg)}
   else if(r==='about')a.innerHTML=about();
-  else{a.innerHTML=home();typer();asciiInit();islandInit()}
+  else{a.innerHTML=home();typer();asciiInit();islandInit();fitRock()}
 }
 addEventListener('hashchange',route);
 // Load computed ratings/activity from data.json, then overlay member order and
