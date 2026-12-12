@@ -68,6 +68,19 @@ ul.l li:last-child{border:0}ul.l li:hover{background:var(--h0)}
 .name-rating{transition:color .2s ease}.rating-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);border-radius:99px;background:color-mix(in srgb,var(--rc) 12%,transparent);color:var(--rc);font-size:11px;font-variant-numeric:tabular-nums}.rating-chip b{font-size:10px;letter-spacing:.04em}
 .profile-sort{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .profile-sort select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:9px 14px;font:inherit}
+.profile-sort{margin-left:auto}.bar .profile-sort label{margin-left:0}
+.tblwrap{overflow-x:auto}
+.pt{width:100%;min-width:640px;border-collapse:separate;border-spacing:0 6px}
+.pt th{text-align:left;font-weight:500;font-size:13px;color:var(--mu);padding:12px 16px;background:var(--h0);white-space:nowrap}
+.pt th:first-child,.pt td:first-child{border-radius:12px 0 0 12px}.pt th:last-child,.pt td:last-child{border-radius:0 12px 12px 0}
+.pt td{padding:12px 16px;background:var(--card);cursor:pointer;transition:.15s;vertical-align:middle}
+.pt td:first-child{font-weight:600}.pt td.n{font-weight:500;font-variant-numeric:tabular-nums}
+.pt tbody tr:hover td{background:var(--h0)}
+.pf{display:flex;align-items:center;gap:12px;min-width:0}.pf small{display:block}
+.pt .av{width:38px;height:38px;font-size:15px;margin:0;flex:none}
+.ttl{display:inline-block;padding:3px 13px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap}
+.t-nb{background:#1c2438;color:#cbd5e1}.t-pu{background:#c8f7d2;color:#15803d}.t-sp{background:#99f6e0;color:#0f766e}.t-ex{background:#cfe0ff;color:#1d3fe0}
+.t-cm{background:#e6d2ff;color:#7c2ad6}.t-m{background:#ffe0b5;color:#b45309}.t-gm{background:#ffc9c9;color:#b91c1c}.t-lg{background:#ff5b5b;color:#fff}
 
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
 .st{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}.st b{font-size:30px;font-weight:500;display:block;line-height:1.1}.st small{display:block}
@@ -86,7 +99,7 @@ ul.l li:last-child{border:0}ul.l li:hover{background:var(--h0)}
 dialog{width:min(640px,94vw);border:1px solid var(--bd);border-radius:20px;background:var(--card);color:var(--tx);padding:22px}dialog::backdrop{background:#000b}
 .x{float:right;font-size:22px;background:none;border:0;color:#fff;cursor:pointer}
 @media(max-width:760px){nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#050506;padding:8px 4vw 16px;border-bottom:1px solid var(--bd)}nav.open{display:flex}nav a{padding:12px 0}.burger{display:block;margin-left:auto}header{gap:14px}header .pill{padding:8px 16px}
-.rock,.logo3d{opacity:.35}.rock{left:5%;width:90vw}.logo3d{--lw:75vw;top:42%;right:-10vw}.hero h1{letter-spacing:-3px}.glass{flex-wrap:wrap}}
+.pt .hm{display:none}.pt{min-width:0}.profile-sort{margin-left:0}.rock,.logo3d{opacity:.35}.rock{left:5%;width:90vw}.logo3d{--lw:75vw;top:42%;right:-10vw}.hero h1{letter-spacing:-3px}.glass{flex-wrap:wrap}}
 
 /* Miku easter egg */
 .miku-egg{position:fixed;right:2vw;bottom:0;z-index:200;width:min(44vw,260px);pointer-events:none;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.9,.25,1.15)}
@@ -105,7 +118,7 @@ dialog{width:min(640px,94vw);border:1px solid var(--bd);border-radius:20px;backg
 const LBL={cf:'CF',lc:'LC',cc:'CC',ac:'AC'},NAME={cf:'Codeforces',lc:'LeetCode',cc:'CodeChef',ac:'AtCoder'};
 const URLS={cf:h=>'https://codeforces.com/profile/'+h,lc:h=>'https://leetcode.com/u/'+h,cc:h=>'https://www.codechef.com/users/'+h,ac:h=>'https://atcoder.jp/users/'+h};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D,S={sort:'solved',plat:'all',old:false};
+let D,S={sort:'solved',plat:'all',old:false,view:'cards',psort:'default'};
 const total=m=>Object.values(m.data).reduce((s,x)=>s+(x.solved||0),0);
 // Platform-specific rank colors (ratings are never compared across raw platform scales).
 const ratingColor=(p,r)=>{
@@ -121,6 +134,12 @@ const EQ_ANCHORS={cc:[[0,0],[1400,1000],[1600,1200],[1800,1400],[2000,1600],[220
 const equivalent=(p,r)=>{r=Number(r)||0;if(p==='cf')return r;const a=EQ_ANCHORS[p];if(!a)return 0;for(let i=1;i<a.length;i++){if(r<=a[i][0]){const [x0,y0]=a[i-1],[x1,y1]=a[i];return y0+(r-x0)*(y1-y0)/(x1-x0)}}return a[a.length-1][1]+(r-a[a.length-1][0]);};
 const weightedScore=m=>{const weights={cf:.45,cc:.25,ac:.20,lc:.10};return Object.entries(weights).reduce((sum,[p,w])=>sum+w*equivalent(p,m.data?.[p]?.rating||0),0)};
 const highestRating=m=>Math.max(0,...Object.keys(m.data||{}).map(p=>equivalent(p,m.data[p]?.rating||0)));
+// Most-active score: 0.70 × problems solved + 0.30 × contests given (rated contests across all platforms).
+const contestsGiven=m=>Object.values(m.data||{}).reduce((s,x)=>s+(x.contestCount||0),0);
+const activityScore=m=>0.70*total(m)+0.30*contestsGiven(m);
+// Max Codeforces title from the member's peak CF rating.
+const cfTitle=r=>{r=Number(r)||0;if(!r)return null;
+  return r>=3000?['Legendary Grandmaster','lg']:r>=2600?['International Grandmaster','gm']:r>=2400?['Grandmaster','gm']:r>=2300?['International Master','m']:r>=2100?['Master','m']:r>=1900?['Candidate Master','cm']:r>=1600?['Expert','ex']:r>=1400?['Specialist','sp']:r>=1200?['Pupil','pu']:['Newbie','nb']};
 // Name color follows the member's actual Codeforces rating and the requested CF rank bands.
 const nameStyle=m=>m.nameTag==='gold'?'color:#d4af37;text-shadow:0 0 10px rgba(212,175,55,.24)':`color:${ratingColor('cf',m.data?.cf?.rating??0)}`;
 const isFeatured=m=>['Vishesh Jain','Himani Malavia'].includes(m.name);
@@ -196,7 +215,7 @@ function ctInit(){
       const stamp=Date.now();
       const [d,config]=await Promise.all([
         fetch('data.json?t='+stamp,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json refresh failed');return r.json()}),
-        fetch('members-updated-final.json?t='+stamp,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('members config refresh failed');return r.json()})
+        fetch('members.json?t='+stamp,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('members config refresh failed');return r.json()})
       ]);
       const byName=new Map((d.members||[]).map(m=>[m.name,m]));
       const ordered=config.map(c=>({...byName.get(c.name),...c,handles:{...byName.get(c.name)?.handles,...c.handles},data:byName.get(c.name)?.data||{}})).filter(m=>m.name);
@@ -220,21 +239,29 @@ function openC(c){
 }
 
 /* PROFILES */
-const prPage=()=>`<div class="page"><h1 class="t">Profiles</h1><p class="sub">Everyone in CoDeC. Platform ratings use separate colors; Highest rating sorts by weighted CF-equivalent score.</p>
-  <div class="bar"><label class="sw" style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label><div class="profile-sort"><label for="profileSort">Sort by</label><select id="profileSort"><option value="default">Default order</option><option value="rating">Highest rating</option></select></div></div><div class="grid3" id="pg"></div>
+const prPage=()=>`<div class="page"><h1 class="t">Profiles</h1><p class="sub">Everyone in CoDeC. Platform ratings use separate colors; Highest rating sorts by weighted CF-equivalent score; Most active sorts by 0.70 × problems solved + 0.30 × contests given.</p>
+  <div class="bar"><label class="sw" style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label><div class="seg" id="view"><button data-v="cards">▦ Cards</button><button data-v="table">☰ Table</button></div><div class="profile-sort"><label for="profileSort">Sort by</label><select id="profileSort">${[['default','Default order'],['rating','Highest rating'],['active','Most active']].map(([v,t])=>`<option value="${v}"${S.psort===v?' selected':''}>${t}</option>`).join('')}</select></div></div><div id="pg"></div>
   <div class="box" style="margin-top:28px"><h3>Last 30 days report</h3><p class="note" style="margin:0 0 14px">PDF with contests taken, problems solved and the hardest (highest-rated) problem per member.</p><button class="pill solid" id="rep">⬇ Generate PDF report</button></div></div>`;
+const prCards=rows=>rows.map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}</b>${desigLabel(m)}<small>${total(m)} solved ${m.group==='old'?'· Members':'· New members'}${weightedScore(m)?' · Score '+Math.round(weightedScore(m)):''}${S.psort==='active'?' · Activity '+Math.round(activityScore(m)):''}</small><div class="chips">${ratingChips(m)||'<small>No ratings yet</small>'}</div></div>`).join('');
+const prTable=rows=>{const act=S.psort==='active';
+  return `<table class="pt"><thead><tr><th>Rank</th><th>Profile</th><th class="hm">Designation</th><th>Max Codeforces Title</th>${act?'<th>Contests</th><th>Activity</th>':''}<th>Total solved</th></tr></thead><tbody>${rows.map(({m,i},k)=>{
+    const h=m.handles?.cf||Object.values(m.handles||{})[0],t=cfTitle(m.data?.cf?.max??m.data?.cf?.rating);
+    return `<tr data-i="${i}"><td>#${k+1}</td><td><div class="pf"><div class="av">${ini(m.name)}</div><div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}</b>${h?`<small class="mu">@${esc(h)}</small>`:''}</div></div></td><td class="hm">${esc((m.designation||'').trim()||'Member')}</td><td>${t?`<span class="ttl t-${t[1]}">${t[0]}</span>`:'<span class="mu">–</span>'}</td>${act?`<td class="n">${contestsGiven(m)}</td><td class="n">${Math.round(activityScore(m))}</td>`:''}<td class="n">${total(m)}</td></tr>`}).join('')}</tbody></table>`};
 function prInit(){
-  let sortMode='default';
   const draw=()=>{
     let rows=D.members.map((m,i)=>({m,i})).filter(r=>S.old||r.m.group==='current'||isFeatured(r.m));
-    // Rating sort uses the generated weighted CF-equivalent score for every visible profile.
-    rows.sort((a,b)=>sortMode==='rating'?weightedScore(b.m)-weightedScore(a.m):a.i-b.i);
-    $('#pg').innerHTML=rows.map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}</b>${desigLabel(m)}<small>${total(m)} solved ${m.group==='old'?'· Members':'· New members'}${weightedScore(m)?' · Score '+Math.round(weightedScore(m)):''}</small><div class="chips">${ratingChips(m)||'<small>No ratings yet</small>'}</div></div>`).join('');
+    // Rating sort uses the weighted CF-equivalent score; Most active uses 0.70*solved + 0.30*contests.
+    const by=S.psort==='rating'?weightedScore:S.psort==='active'?activityScore:null;
+    rows.sort((a,b)=>by?(by(b.m)-by(a.m))||(a.i-b.i):a.i-b.i);
+    setOn('#view','v',S.view);
+    const pg=$('#pg');pg.className=S.view==='table'?'tblwrap':'grid3';
+    pg.innerHTML=S.view==='table'?prTable(rows):prCards(rows);
   };
   $('#old').onchange=e=>{S.old=e.target.checked;draw()};
-  $('#profileSort').onchange=e=>{sortMode=e.target.value;draw()};
+  $('#profileSort').onchange=e=>{S.psort=e.target.value;draw()};
+  $('#view').onclick=e=>{if(e.target.dataset.v){S.view=e.target.dataset.v;draw()}};
   $('#rep').onclick=report;
-  $('#pg').onclick=e=>{const c=e.target.closest('.pc');if(c)location.hash='#/profile/'+c.dataset.i};draw();
+  $('#pg').onclick=e=>{const c=e.target.closest('.pc,tr[data-i]');if(c)location.hash='#/profile/'+c.dataset.i};draw();
 }
 async function report(){
   const b=$('#rep');b.disabled=true;b.textContent='Building PDF…';
@@ -340,10 +367,10 @@ function route(){
 }
 addEventListener('hashchange',route);
 // Load computed ratings/activity from data.json, then overlay member order and
-// presentation metadata from members-updated-final.json without losing stats.
+// presentation metadata from members.json without losing stats.
 Promise.all([
   fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json not found');return r.json()}),
-  fetch('members-updated-final.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('members-updated-final.json not found');return r.json()})
+  fetch('members.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('members.json not found');return r.json()})
 ]).then(([d,config])=>{
   const byName=new Map((d.members||[]).map(m=>[m.name,m]));
   const ordered=config.map(c=>({...byName.get(c.name),...c,handles:{...byName.get(c.name)?.handles,...c.handles},data:byName.get(c.name)?.data||{}}))
