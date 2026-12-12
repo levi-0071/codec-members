@@ -26,13 +26,15 @@ h1.t{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;margin:0
 .rule{width:153px;height:1px;background:#555;margin:36px 0 26px}.cc{letter-spacing:.38em;font-size:13px;color:var(--mu);margin-bottom:34px}
 .rock{position:absolute;left:34%;top:3%;width:min(40vw,480px);animation:fl 7s ease-in-out infinite;pointer-events:none}
 .rock .land{height:130px;background:linear-gradient(#26262b,#111);clip-path:polygon(0 30%,8% 20%,22% 28%,40% 12%,60% 26%,78% 14%,92% 24%,100% 30%,92% 55%,80% 70%,68% 86%,54% 100%,44% 84%,30% 76%,16% 62%,6% 50%)}
-.isl{pointer-events:auto;cursor:pointer;text-decoration:none;position:relative;z-index:2;display:flex;align-items:center;gap:20px;height:100px;padding:0 30px;border:1px solid #ffffff26;border-radius:22px;background:linear-gradient(#1c1c1f,#0d0d0f);box-shadow:0 18px 50px #000a,inset 0 1px 0 #ffffff12;transform:perspective(700px) rotateY(-4deg) rotateX(4deg);color:#fff;overflow:hidden;transition:border-color .2s}
+.isl{pointer-events:auto;cursor:pointer;text-decoration:none;position:relative;z-index:2;display:flex;align-items:center;gap:16px;height:100px;padding:0 24px;border:1px solid #ffffff26;border-radius:22px;background:linear-gradient(#1c1c1f,#0d0d0f);box-shadow:0 18px 50px #000a,inset 0 1px 0 #ffffff12;transform:perspective(700px) rotateY(-4deg) rotateX(4deg);color:#fff;overflow:hidden;transition:border-color .2s}
 .isl:hover{border-color:#fff7}
 .isl .ic{flex:none;width:30px;height:30px;display:block}
 .isl .tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
 .isl .lb{font-size:11px;color:var(--mu);line-height:1.2}
-.isl .nm{font-size:17px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.isl .cd{flex:none;margin-left:10px;font-size:22px;font-weight:600;letter-spacing:.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+.isl .nm{font-size:16px;font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.isl .cdw{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:8px}
+.isl .dd{font-size:11px;line-height:1.2;color:var(--mu)}.isl .dd:empty{display:none}
+.isl .cd{font-size:20px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
 .isl .dt{font-size:11px;color:var(--mu);line-height:1.2}
 .info{max-width:900px;margin:0 auto;padding:90px 18px 60px;scroll-margin-top:60px}.info .pc{cursor:default}.info .pc:hover{transform:none;border-color:var(--bd)}.info .pc small{display:block;margin-top:6px}
 .connect{text-align:center;margin-top:70px;padding:40px 18px;border:1px solid var(--bd);border-radius:22px;background:var(--card)}.social-icons{display:flex;gap:20px;align-items:center;justify-content:center}
@@ -188,16 +190,16 @@ const setOn=(sel,a,v)=>document.querySelectorAll(sel+' button').forEach(b=>b.cla
 const nextContest=()=>(D.contests?.upcoming||[]).filter(c=>c.start>Date.now()).sort((a,b)=>a.start-b.start)[0];
 const pad2=n=>String(n).padStart(2,'0');
 function islandFields(){
-  const c=nextContest();if(!c)return{name:'No upcoming contests',meta:'check back soon',cd:'--'};
+  const c=nextContest();if(!c)return{name:'No upcoming contests',meta:'check back soon',dd:'',cd:'--'};
   const t=Math.max(0,Math.floor((c.start-Date.now())/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60;
-  return{name:c.name,meta:new Date(c.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}),cd:(d?d+'d ':'')+pad2(h)+':'+pad2(m)+':'+pad2(sec)};
+  return{name:c.name,meta:new Date(c.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}),dd:d?d+(d>1?' days':' day'):'',cd:pad2(h)+':'+pad2(m)+':'+pad2(sec)};
 }
 let ISLT;
 function islandInit(){
   clearInterval(ISLT);
   const set=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
   const tick=()=>{if(!document.getElementById('isl')?.isConnected){clearInterval(ISLT);return}
-    const f=islandFields();set('islName',f.name);set('islMeta',f.meta);set('islCd',f.cd)};
+    const f=islandFields();set('islName',f.name);set('islMeta',f.meta);set('islCd',f.cd);set('islDd',f.dd)};
   ISLT=setInterval(tick,1000);
 }
 function home(){
@@ -205,7 +207,7 @@ function home(){
   return `<section class="hero">
   <div class="rock"><a class="isl" id="isl" href="#/contests" style="margin-bottom:-30px">
       <svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="3" width="28" height="27" rx="6" fill="#e9e4fb"/><path d="M2 9a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v3H2z" fill="#3b82f6"/><g fill="#a89bd6"><rect x="7" y="15" width="4" height="4" rx="1"/><rect x="14" y="15" width="4" height="4" rx="1"/><rect x="21" y="15" width="4" height="4" rx="1"/><rect x="7" y="22" width="4" height="4" rx="1"/><rect x="14" y="22" width="4" height="4" rx="1"/><rect x="21" y="22" width="4" height="4" rx="1"/></g></svg>
-      <div class="tx"><div class="lb">Upcoming Contest</div><div class="nm" id="islName">${esc(islandFields().name)}</div><div class="dt" id="islMeta">${esc(islandFields().meta)}</div></div><div class="cd" id="islCd">${islandFields().cd}</div></a>
+      <div class="tx"><div class="lb">Upcoming Contest</div><div class="nm" id="islName">${esc(islandFields().name)}</div><div class="dt" id="islMeta">${esc(islandFields().meta)}</div></div><div class="cdw"><div class="dd" id="islDd">${islandFields().dd}</div><div class="cd" id="islCd">${islandFields().cd}</div></div></a>
     <div class="land"></div></div>
   <div class="ascii-logo logo3d" aria-hidden="true"><pre id="asciiOutput"></pre></div>
   <h1>CoDeC</h1><p class="tag">CoDeC isn’t just a coding club.<br>It’s a club of <b>problem solvers.</b></p>
@@ -289,9 +291,9 @@ const prPage=()=>`<div class="page"><h1 class="t ph">Profiles<span class="info-i
   <div class="box" style="margin-top:28px"><h3>Last 30 days report</h3><p class="note" style="margin:0 0 14px">PDF with contests taken, problems solved and the hardest (highest-rated) problem per member.</p><button class="pill solid" id="rep">⬇ Generate PDF report</button></div></div>`;
 const prCards=rows=>rows.map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}${streakBadge(m)}</b>${desigLabel(m)}<small>${total(m)} solved ${m.group==='old'?'· Members':'· New members'}${weightedScore(m)?' · Score '+Math.round(weightedScore(m)):''}${S.psort==='active'?' · Activity '+(Math.round(activityScore(m)*10)/10):''}</small><div class="chips">${ratingChips(m)||'<small>No ratings yet</small>'}</div></div>`).join('');
 const prTable=rows=>{const act=S.psort==='active';
-  return `<table class="pt"><thead><tr><th>Rank</th><th>Profile</th><th class="hm">Designation</th><th>Max Codeforces Title</th>${act?'<th>Submissions (30d)</th><th>Contests (30d)</th><th>Activity</th>':''}<th>Total solved</th></tr></thead><tbody>${rows.map(({m,i},k)=>{
-    const h=m.handles?.cf||Object.values(m.handles||{})[0],t=cfTitle(m.data?.cf?.max??m.data?.cf?.rating);
-    return `<tr data-i="${i}"><td>#${k+1}</td><td><div class="pf"><div class="av">${ini(m.name)}</div><div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}${streakBadge(m)}</b>${h?`<small class="mu">@${esc(h)}</small>`:''}</div></div></td><td class="hm">${esc((m.designation||'').trim()||'Member')}</td><td>${t?`<span class="ttl t-${t[1]}">${t[0]}</span>`:'<span class="mu">–</span>'}</td>${act?`<td class="n">${recentSolved(m)}</td><td class="n">${recentContests(m)}</td><td class="n">${Math.round(activityScore(m)*10)/10}</td>`:''}<td class="n">${total(m)}</td></tr>`}).join('')}</tbody></table>`};
+  return `<table class="pt"><thead><tr><th>Rank</th><th>Profile</th><th class="hm">Designation</th>${act?'<th>Submissions (30d)</th><th>Contests (30d)</th><th>Activity</th>':''}<th>Total solved</th></tr></thead><tbody>${rows.map(({m,i},k)=>{
+    const h=m.handles?.cf||Object.values(m.handles||{})[0];
+    return `<tr data-i="${i}"><td>#${k+1}</td><td><div class="pf"><div class="av">${ini(m.name)}</div><div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}${streakBadge(m)}</b>${h?`<small class="mu">@${esc(h)}</small>`:''}</div></div></td><td class="hm">${esc((m.designation||'').trim()||'Member')}</td>${act?`<td class="n">${recentSolved(m)}</td><td class="n">${recentContests(m)}</td><td class="n">${Math.round(activityScore(m)*10)/10}</td>`:''}<td class="n">${total(m)}</td></tr>`}).join('')}</tbody></table>`};
 function prInit(){
   const draw=()=>{
     let rows=D.members.map((m,i)=>({m,i})).filter(r=>S.old||r.m.group==='current'||isFeatured(r.m));
