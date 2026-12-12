@@ -1,13 +1,22 @@
-# Codec Leaderboard
-Dashboard with a leaderboard (sort by problems solved or rating, per platform) and a click-through heatmap per member.
+## About CoDeC
 
-## Run locally (Node 18+)
-    node scripts/fetch-data.mjs      # pulls data into docs/data.json (takes ~1-2 min)
-    python3 -m http.server -d docs   # open http://localhost:8000
+### Code · Compete · Collaborate
 
-## Host free on GitHub Pages (works on your phone)
-Push this folder to a repo -> Settings > Pages > deploy from branch `main`, folder `/docs`.
-The included workflow refreshes data.json every 6 hours (Actions tab > "Run workflow" to refresh now).
+**CoDeC isn't just a coding club — it's a club of problem solvers.**
 
-## Edit members
-Change `members.json` (handles only, not full URLs).
+We meet to learn, to compete, and to build things together, from first-year beginners to ICPC regionalists.
+
+The members area of this website tracks every member's progress across **Codeforces, LeetCode, CodeChef, and AtCoder**, refreshing automatically every six hours.
+
+### Explore More
+
+- **[Events](#/events)** – Upcoming and past club events.
+- **[Gallery](#/gallery)** – Photos and memories from CoDeC activities.
+
+### Connect with CoDeC
+
+Stay connected with CoDeC through our social media platforms:
+
+- Social media links are dynamically generated from `SOCIAL` in `config.js`.
+- Each platform displays its corresponding icon using `ic()` from `icons.js`.
+- External links open in a new tab.
