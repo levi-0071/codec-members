@@ -75,13 +75,10 @@ h1.ph{position:relative;margin-bottom:22px}
 .info-i:hover,.info-i:focus-visible,.info-i.open{color:#fff}
 .info-i .tip{position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(380px,100%);padding:14px 16px;border:1px solid #ffffff3a;border-radius:14px;background:#111114;color:#d4d4d8;font:400 14px/1.5 Outfit,system-ui,sans-serif;letter-spacing:0;text-align:left;box-shadow:0 14px 40px #000c;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.15s;pointer-events:none}
 .info-i:hover .tip,.info-i:focus .tip,.info-i.open .tip{opacity:1;visibility:visible;transform:none}
-.fire{--s:44px;position:relative;display:inline-block;flex:none;width:var(--s);height:calc(var(--s)*1.375);vertical-align:middle;cursor:default}
-.fire img{display:block;width:100%;height:100%;image-rendering:pixelated}
-.fire b{position:absolute;left:47.9%;top:67.7%;transform:translate(-50%,-50%);font-size:calc(var(--s)*.36);font-weight:700;line-height:1;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 .07em 0 #a31200,0 -.07em 0 #a31200,.07em 0 0 #a31200,-.07em 0 0 #a31200,.07em .07em 0 #a31200,-.07em .07em 0 #a31200,.07em -.07em 0 #a31200,-.07em -.07em 0 #a31200}
-.fire.d3 b{font-size:calc(var(--s)*.27)}
-.fire.sm{--s:30px}.fire.lg{--s:64px}
-.rkc{display:flex;align-items:center;gap:8px}
-.pc .chips{align-items:center}.pc .chips .fire{margin:0 0 -8px auto}
+.streak-badge{display:inline-flex;align-items:center;gap:3px;vertical-align:-4px;margin-left:5px;cursor:default;flex:none}
+.streak-badge img{display:block;height:20px;width:auto;image-rendering:pixelated}
+h1 .streak-badge{margin-left:10px;vertical-align:-6px;gap:5px}h1 .streak-badge img{height:34px}
+h1 .streak-badge b{font-size:22px;font-weight:600;color:#ff9a3c;letter-spacing:0}
 .tblwrap{overflow-x:auto}
 .pt{width:100%;min-width:640px;border-collapse:separate;border-spacing:0 6px}
 .pt th{text-align:left;font-weight:500;font-size:13px;color:var(--mu);padding:12px 16px;background:var(--h0);white-space:nowrap}
@@ -161,7 +158,7 @@ const FIRE='data:image/webp;base64,UklGRmQXAABXRUJQVlA4WAoAAAAQAAAAXwAAgwAAQUxQS
 const istDay=o=>new Date(Date.now()+19800000-o*864e5).toISOString().slice(0,10);
 const streakOf=m=>{const act=new Set();for(const d of Object.values(m.data||{}))for(const[k,n]of Object.entries(d.days||{}))if(n>0)act.add(k);
   const o=act.has(istDay(0))?0:1;let n=0;while(act.has(istDay(o+n)))n++;return n};
-const flame=(n,size)=>n>=STREAK_MIN?`<span class="fire ${size}${n>99?' d3':''}" title="${n}-day streak" aria-label="${n}-day streak"><img src="${FIRE}" alt=""><b>${n}</b></span>`:'';
+const streakBadge=(m,big)=>{const n=streakOf(m);return n>=STREAK_MIN?`<span class="streak-badge" title="${n}-day streak" aria-label="${n}-day streak"><img src="${FIRE}" alt="">${big?`<b>${n}</b>`:''}</span>`:''};
 // Max Codeforces title from the member's peak CF rating.
 const cfTitle=r=>{r=Number(r)||0;if(!r)return null;
   return r>=3000?['Legendary Grandmaster','lg']:r>=2600?['International Grandmaster','gm']:r>=2400?['Grandmaster','gm']:r>=2300?['International Master','m']:r>=2100?['Master','m']:r>=1900?['Candidate Master','cm']:r>=1600?['Expert','ex']:r>=1400?['Specialist','sp']:r>=1200?['Pupil','pu']:['Newbie','nb']};
@@ -267,11 +264,11 @@ function openC(c){
 const prPage=()=>`<div class="page"><h1 class="t ph">Profiles<span class="info-i" tabindex="0" role="button" aria-label="About this page" onclick="this.classList.toggle('open')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><rect x="10.4" y="10" width="3.2" height="8.6" rx="1.6" fill="#050506"/><circle cx="12" cy="6.5" r="1.9" fill="#050506"/></svg><span class="tip" role="tooltip">Everyone in CoDeC. Platform ratings use separate colors; Highest rating sorts by weighted CF-equivalent score; Most active sorts by the last 30 days: 0.70 × problems solved + 0.30 × contests given.</span></span></h1>
   <div class="bar"><label class="sw" style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label><div class="seg" id="view"><button data-v="cards">▦ Cards</button><button data-v="table">☰ Table</button></div><div class="profile-sort"><label for="profileSort">Sort by</label><select id="profileSort">${[['default','Default order'],['rating','Highest rating'],['active','Most active']].map(([v,t])=>`<option value="${v}"${S.psort===v?' selected':''}>${t}</option>`).join('')}</select></div></div><div id="pg"></div>
   <div class="box" style="margin-top:28px"><h3>Last 30 days report</h3><p class="note" style="margin:0 0 14px">PDF with contests taken, problems solved and the hardest (highest-rated) problem per member.</p><button class="pill solid" id="rep">⬇ Generate PDF report</button></div></div>`;
-const prCards=rows=>rows.map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}</b>${desigLabel(m)}<small>${total(m)} solved ${m.group==='old'?'· Members':'· New members'}${weightedScore(m)?' · Score '+Math.round(weightedScore(m)):''}${S.psort==='active'?' · Activity '+(Math.round(activityScore(m)*10)/10):''}</small><div class="chips">${ratingChips(m)||'<small>No ratings yet</small>'}${flame(streakOf(m),'md')}</div></div>`).join('');
+const prCards=rows=>rows.map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}${streakBadge(m)}</b>${desigLabel(m)}<small>${total(m)} solved ${m.group==='old'?'· Members':'· New members'}${weightedScore(m)?' · Score '+Math.round(weightedScore(m)):''}${S.psort==='active'?' · Activity '+(Math.round(activityScore(m)*10)/10):''}</small><div class="chips">${ratingChips(m)||'<small>No ratings yet</small>'}</div></div>`).join('');
 const prTable=rows=>{const act=S.psort==='active';
   return `<table class="pt"><thead><tr><th>Rank</th><th>Profile</th><th class="hm">Designation</th><th>Max Codeforces Title</th>${act?'<th>Submissions (30d)</th><th>Contests (30d)</th><th>Activity</th>':''}<th>Total solved</th></tr></thead><tbody>${rows.map(({m,i},k)=>{
     const h=m.handles?.cf||Object.values(m.handles||{})[0],t=cfTitle(m.data?.cf?.max??m.data?.cf?.rating);
-    return `<tr data-i="${i}"><td><span class="rkc">#${k+1}${flame(streakOf(m),'sm')}</span></td><td><div class="pf"><div class="av">${ini(m.name)}</div><div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}</b>${h?`<small class="mu">@${esc(h)}</small>`:''}</div></div></td><td class="hm">${esc((m.designation||'').trim()||'Member')}</td><td>${t?`<span class="ttl t-${t[1]}">${t[0]}</span>`:'<span class="mu">–</span>'}</td>${act?`<td class="n">${recentSolved(m)}</td><td class="n">${recentContests(m)}</td><td class="n">${Math.round(activityScore(m)*10)/10}</td>`:''}<td class="n">${total(m)}</td></tr>`}).join('')}</tbody></table>`};
+    return `<tr data-i="${i}"><td>#${k+1}</td><td><div class="pf"><div class="av">${ini(m.name)}</div><div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}${streakBadge(m)}</b>${h?`<small class="mu">@${esc(h)}</small>`:''}</div></div></td><td class="hm">${esc((m.designation||'').trim()||'Member')}</td><td>${t?`<span class="ttl t-${t[1]}">${t[0]}</span>`:'<span class="mu">–</span>'}</td>${act?`<td class="n">${recentSolved(m)}</td><td class="n">${recentContests(m)}</td><td class="n">${Math.round(activityScore(m)*10)/10}</td>`:''}<td class="n">${total(m)}</td></tr>`}).join('')}</tbody></table>`};
 function prInit(){
   const draw=()=>{
     let rows=D.members.map((m,i)=>({m,i})).filter(r=>S.old||r.m.group==='current'||isFeatured(r.m));
@@ -340,7 +337,7 @@ function profile(i){
   const contests=ps.reduce((s,p)=>s+(m.data[p].contestCount||0),0),hasC=ps.some(p=>m.data[p].contestCount!=null);
   const best=Math.max(0,...ps.map(p=>m.data[p].rating||0));
   let h=`<div class="page"><a class="back" href="#/profiles">← All profiles</a>
-  <div style="display:flex;gap:16px;align-items:center"><div class="av" style="width:68px;height:68px;font-size:26px;margin:0">${ini(m.name)}</div><div><h1 class="t name-rating" style="font-size:38px;margin:0;${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}</h1>${desigLabel(m,true)}<span class="mu profile-group">${m.group==='old'?'Members':'New members'}</span></div>${flame(streakOf(m),'lg')}</div>
+  <div style="display:flex;gap:16px;align-items:center"><div class="av" style="width:68px;height:68px;font-size:26px;margin:0">${ini(m.name)}</div><div><h1 class="t name-rating" style="font-size:38px;margin:0;${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}${streakBadge(m,1)}</h1>${desigLabel(m,true)}<span class="mu profile-group">${m.group==='old'?'Members':'New members'}</span></div></div>
   <div class="stats"><div class="st"><small>Problems solved</small><b>${total(m)}</b></div><div class="st"><small>Contests given</small><b>${hasC?contests:'–'}</b></div><div class="st"><small>Weighted score</small><b>${weightedScore(m)?Math.round(weightedScore(m)):'–'}</b><small>CF-equivalent weighted average</small></div>
   ${ps.map(p=>{const d=m.data[p];return `<div class="st"><small>${NAME[p]}</small><b>${d.solved??'–'}</b><small>${d.rating?`<span style="color:${ratingColor(p,d.rating)};font-weight:700">Rating ${d.rating}</span>`+(d.max?' (max '+d.max+')':''):'Unrated'}${d.contestCount!=null?' · '+d.contestCount+' contests':''}</small><a class="mu" style="font-size:12px" href="${URLS[p](m.handles[p])}" target="_blank" rel="noopener">Open profile ↗</a></div>`}).join('')}</div>
   ${Object.entries(m.errors).map(([p,e])=>`<div class="note" style="color:#d4a24c">${NAME[p]}: ${esc(e)}</div>`).join('')}
