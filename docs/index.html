@@ -127,6 +127,7 @@ dialog{width:min(640px,94vw);border:1px solid var(--bd);border-radius:20px;backg
 .miku-egg .say{position:absolute;left:4%;top:2%;translate:-62% 0;background:#fff;color:#000;font:600 17px Outfit,system-ui,sans-serif;padding:9px 16px;border-radius:16px 16px 4px 16px;white-space:nowrap;opacity:0;transform:scale(.6);transform-origin:100% 100%;transition:.3s}
 .miku-egg.talk .say{opacity:1;transform:scale(1)}
 .designation-label[data-miku]{cursor:default;user-select:none;-webkit-user-select:none}
+nav a,h1.t{touch-action:manipulation}h1.t{user-select:none}
 </style></head><body>
 <header><a class="logo" href="#/"><svg viewBox="290 120 920 770" fill="none" stroke="#fff" stroke-width="115" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M750 200 440 490 670 665"/><path d="M850 330 1080 500 790 810"/></svg>CoDeC</a>
 <nav id="nav"><a href="#/" data-r="">Home</a><a href="#/leaderboard" data-r="leaderboard">Leaderboard</a><a href="#/contests" data-r="contests">Contests</a><a href="#/profiles" data-r="profiles">Profiles</a><a href="#/about" data-r="about">About</a></nav>
@@ -137,7 +138,7 @@ dialog{width:min(640px,94vw);border:1px solid var(--bd);border-radius:20px;backg
 const LBL={cf:'CF',lc:'LC',cc:'CC',ac:'AC'},NAME={cf:'Codeforces',lc:'LeetCode',cc:'CodeChef',ac:'AtCoder'};
 const URLS={cf:h=>'https://codeforces.com/profile/'+h,lc:h=>'https://leetcode.com/u/'+h,cc:h=>'https://www.codechef.com/users/'+h,ac:h=>'https://atcoder.jp/users/'+h};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D,S={sort:'solved',plat:'all',old:false,view:'cards',psort:'default'};
+let D,S={sort:'solved',plat:'all',only:{leaderboard:false,profiles:false},view:'cards',psort:'default'};
 const total=m=>Object.values(m.data).reduce((s,x)=>s+(x.solved||0),0);
 // Platform-specific rank colors (ratings are never compared across raw platform scales).
 const ratingColor=(p,r)=>{
@@ -232,18 +233,16 @@ const val=m=>{const d=m.data;
 const chip=(p,d)=>`<span class="chip">${LBL[p]} <b>${d.solved??'–'}</b>${d.rating?` · ${d.rating}`:''}</span>`;
 const lbPage=()=>`<div class="page"><h1 class="t">Leaderboard</h1><p class="sub">Platform ratings are color-coded separately. Profile sorting uses your weighted CF-equivalent score.</p>
   <div class="bar"><div class="seg" id="sort"><button data-s="solved">Problems solved</button><button data-s="rating">Rating</button></div>
-  <div class="seg" id="plat"><button data-p="all">All</button><button data-p="cf">Codeforces</button><button data-p="lc">LeetCode</button><button data-p="cc">CodeChef</button></div>
-  <label class="sw"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label></div><ul class="l" id="list"></ul></div>`;
+  <div class="seg" id="plat"><button data-p="all">All</button><button data-p="cf">Codeforces</button><button data-p="lc">LeetCode</button><button data-p="cc">CodeChef</button></div></div><ul class="l" id="list"></ul></div>`;
 function lbInit(){
   const draw=()=>{
     $('[data-p=all]').hidden=S.sort==='rating';if(S.sort==='rating'&&S.plat==='all')S.plat='cf';
     setOn('#sort','s',S.sort);setOn('#plat','p',S.plat);
-    const rows=D.members.map((m,i)=>({m,i,v:val(m)})).filter(r=>(S.old||r.m.group==='current')&&r.v!=null).sort((a,b)=>b.v-a.v);
+    const rows=D.members.map((m,i)=>({m,i,v:val(m)})).filter(r=>(!S.only.leaderboard||r.m.group==='current')&&r.v!=null).sort((a,b)=>b.v-a.v);
     $('#list').innerHTML=rows.map((r,k)=>`<li data-i="${r.i}"><span class="rk">${['🥇','🥈','🥉'][k]||k+1}</span><span class="nm"><span class="name-rating" style="${nameStyle(r.m)}">${esc(r.m.name)}</span> ${r.m.group==='old'?'<i>Members</i>':'<i>New members</i>'}<small>${Object.entries(r.m.data).map(([p,d])=>chip(p,d)).join('')}</small></span><b class="v">${r.v}</b></li>`).join('')||'<p class="mu" style="padding:16px">No data for this view.</p>';
   };
   $('#sort').onclick=e=>{if(e.target.dataset.s){S.sort=e.target.dataset.s;draw()}};
   $('#plat').onclick=e=>{if(e.target.dataset.p){S.plat=e.target.dataset.p;draw()}};
-  $('#old').onchange=e=>{S.old=e.target.checked;draw()};
   $('#list').onclick=e=>{const li=e.target.closest('li');if(li)location.hash='#/profile/'+li.dataset.i};
   draw();
 }
@@ -287,7 +286,7 @@ function openC(c){
 
 /* PROFILES */
 const prPage=()=>`<div class="page"><h1 class="t ph">Profiles<span class="info-i" tabindex="0" role="button" aria-label="About this page" onclick="this.classList.toggle('open')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><rect x="10.4" y="10" width="3.2" height="8.6" rx="1.6" fill="#050506"/><circle cx="12" cy="6.5" r="1.9" fill="#050506"/></svg><span class="tip" role="tooltip">Everyone in CoDeC. Platform ratings use separate colors; Highest rating sorts by weighted CF-equivalent score; Most active sorts by the last 30 days: 0.70 × problems solved + 0.30 × contests given.</span></span></h1>
-  <div class="bar"><label class="sw" style="margin-left:0"><input type="checkbox" id="old" ${S.old?'checked':''}><span class="tg"></span> Include old members</label><div class="seg" id="view"><button data-v="cards">▦ Cards</button><button data-v="table">☰ Table</button></div><div class="profile-sort"><label for="profileSort">Sort by</label><select id="profileSort">${[['default','Default order'],['rating','Highest rating'],['active','Most active']].map(([v,t])=>`<option value="${v}"${S.psort===v?' selected':''}>${t}</option>`).join('')}</select></div></div><div id="pg"></div>
+  <div class="bar"><div class="seg" id="view"><button data-v="cards">▦ Cards</button><button data-v="table">☰ Table</button></div><div class="profile-sort"><label for="profileSort">Sort by</label><select id="profileSort">${[['default','Default order'],['rating','Highest rating'],['active','Most active']].map(([v,t])=>`<option value="${v}"${S.psort===v?' selected':''}>${t}</option>`).join('')}</select></div></div><div id="pg"></div>
   <div class="box" style="margin-top:28px"><h3>Last 30 days report</h3><p class="note" style="margin:0 0 14px">PDF with contests taken, problems solved and the hardest (highest-rated) problem per member.</p><button class="pill solid" id="rep">⬇ Generate PDF report</button></div></div>`;
 const prCards=rows=>rows.map(({m,i})=>`<div class="pc" data-i="${i}"><div class="av">${ini(m.name)}</div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}${streakBadge(m)}</b>${desigLabel(m)}<small>${total(m)} solved ${m.group==='old'?'· Members':'· New members'}${weightedScore(m)?' · Score '+Math.round(weightedScore(m)):''}${S.psort==='active'?' · Activity '+(Math.round(activityScore(m)*10)/10):''}</small><div class="chips">${ratingChips(m)||'<small>No ratings yet</small>'}</div></div>`).join('');
 const prTable=rows=>{const act=S.psort==='active';
@@ -296,7 +295,7 @@ const prTable=rows=>{const act=S.psort==='active';
     return `<tr data-i="${i}"><td>#${k+1}</td><td><div class="pf"><div class="av">${ini(m.name)}</div><div><b class="name-rating" style="${nameStyle(m)}">${esc(m.name)}${tickIcon(m)}${streakBadge(m)}</b>${h?`<small class="mu">@${esc(h)}</small>`:''}</div></div></td><td class="hm">${esc((m.designation||'').trim()||'Member')}</td>${act?`<td class="n">${recentSolved(m)}</td><td class="n">${recentContests(m)}</td><td class="n">${Math.round(activityScore(m)*10)/10}</td>`:''}<td class="n">${total(m)}</td></tr>`}).join('')}</tbody></table>`};
 function prInit(){
   const draw=()=>{
-    let rows=D.members.map((m,i)=>({m,i})).filter(r=>S.old||r.m.group==='current'||isFeatured(r.m));
+    let rows=D.members.map((m,i)=>({m,i})).filter(r=>!S.only.profiles||r.m.group==='current');
     // Rating sort uses the weighted CF-equivalent score; Most active uses 0.70*solved + 0.30*contests.
     const by=S.psort==='rating'?weightedScore:S.psort==='active'?activityScore:null;
     rows.sort((a,b)=>by?(by(b.m)-by(a.m))||(a.i-b.i):a.i-b.i);
@@ -304,7 +303,6 @@ function prInit(){
     const pg=$('#pg');pg.className=S.view==='table'?'tblwrap':'grid3';
     pg.innerHTML=S.view==='table'?prTable(rows):prCards(rows);
   };
-  $('#old').onchange=e=>{S.old=e.target.checked;draw()};
   $('#profileSort').onchange=e=>{S.psort=e.target.value;draw()};
   $('#view').onclick=e=>{if(e.target.dataset.v){S.view=e.target.dataset.v;draw()}};
   $('#rep').onclick=report;
@@ -316,7 +314,7 @@ async function report(){
   try{
     if(!window.jspdf)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});
     const now=Date.now(),from=now-30*864e5,fk=key(new Date(from)),past=(D.contests?.past||[]).filter(c=>c.start>=from&&c.start<=now);
-    const rows=D.members.filter(m=>S.old||m.group==='current').map(m=>{let solved=0;
+    const rows=D.members.filter(m=>!S.only.profiles||m.group==='current').map(m=>{let solved=0;
       for(const d of Object.values(m.data))for(const[k,n]of Object.entries(d.days||{}))if(k>=fk)solved+=n;
       return{name:m.name,solved,contests:past.filter(c=>m.data[c.p]?.contests?.[c.id]?.att).length,top:m.data.cf?.top}})
       .sort((a,b)=>b.solved-a.solved||b.contests-a.contests);
@@ -414,6 +412,15 @@ function route(){
   else{a.innerHTML=home();typer();asciiInit();islandInit()}
 }
 addEventListener('hashchange',route);
+// Hidden: double-click/tap "Leaderboard" or "Profiles" (nav link or page title) to show only new members; repeat to show all.
+let tap={k:'',t:0};
+addEventListener('click',e=>{
+  const el=e.target.closest('nav a,h1.t');if(!el||e.target.closest('.info-i'))return;
+  const k=el.dataset.r??location.hash.replace(/^#\/?/,'').split('/')[0];
+  if(k!=='leaderboard'&&k!=='profiles')return;
+  const now=Date.now();
+  if(tap.k===k&&now-tap.t<500){tap.t=0;S.only[k]=!S.only[k];setTimeout(route)}else tap={k,t:now};
+});
 // Load computed ratings/activity from data.json, then overlay member order and
 // presentation metadata from members.json without losing stats.
 Promise.all([
