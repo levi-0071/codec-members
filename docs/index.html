@@ -26,8 +26,17 @@ h1.t{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;margin:0
 .rule{width:153px;height:1px;background:#555;margin:36px 0 26px}.cc{letter-spacing:.38em;font-size:13px;color:var(--mu);margin-bottom:34px}
 .rock{position:absolute;left:34%;top:3%;width:min(40vw,480px);animation:fl 7s ease-in-out infinite;pointer-events:none}
 .rock .land{height:130px;background:linear-gradient(#26262b,#111);clip-path:polygon(0 30%,8% 20%,22% 28%,40% 12%,60% 26%,78% 14%,92% 24%,100% 30%,92% 55%,80% 70%,68% 86%,54% 100%,44% 84%,30% 76%,16% 62%,6% 50%)}
-.glass{pointer-events:auto;cursor:pointer;text-decoration:none;position:relative;z-index:2;display:flex;gap:22px;align-items:center;padding:20px 26px;border:1px solid #ffffff26;border-radius:18px;background:linear-gradient(135deg,#ffffff1f,#ffffff08);backdrop-filter:blur(10px);transform:perspective(700px) rotateY(-4deg) rotateX(4deg);font-size:14px;color:#fff}
-.glass div{min-width:0}.glass small{display:block}.glass b{font-size:17px;font-weight:600}.glass .sep{width:1px;align-self:stretch;background:#fff3}.glass .ic{font-size:30px}
+.isl{pointer-events:auto;cursor:pointer;text-decoration:none;position:relative;z-index:2;display:block;border:1px solid #ffffff40;border-radius:12px;background:#09090bf5;box-shadow:0 18px 50px #000a;transform:perspective(700px) rotateY(-4deg) rotateX(4deg);font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d4d4d8;overflow:hidden;transition:border-color .2s}
+.isl:hover{border-color:#fffa}
+.isl .tbar{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid #ffffff22;background:#ffffff0d;color:var(--mu);font-size:12px}
+.isl .tbar i{width:10px;height:10px;border-radius:50%;background:#3f3f46}.isl .tbar span{margin-left:8px}
+.isl .tbody{padding:14px 16px 16px}
+.isl .ln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.isl .pr{color:#4ade80;margin-right:8px}
+.isl .out{padding-left:18px;color:#fff;font-weight:600;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.isl .out.mu{color:var(--mu);font-weight:400;white-space:nowrap;display:block}
+.isl .cd{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.isl .cur{display:inline-block;width:8px;height:15px;background:#fff;vertical-align:-3px;margin-left:5px;animation:bl 1s steps(1) infinite}
 .info{max-width:900px;margin:0 auto;padding:90px 18px 60px;scroll-margin-top:60px}.info .pc{cursor:default}.info .pc:hover{transform:none;border-color:var(--bd)}.info .pc small{display:block;margin-top:6px}
 .connect{text-align:center;margin-top:70px;padding:40px 18px;border:1px solid var(--bd);border-radius:22px;background:var(--card)}.social-icons{display:flex;gap:20px;align-items:center;justify-content:center}
 .social-icons a{font-size:25px;color:#ffffff;text-decoration:none;transition:all .3s ease;display:inline-flex}
@@ -110,7 +119,7 @@ h1.pn .streak-badge b{position:absolute;left:50%;top:68%;transform:translate(-50
 dialog{width:min(640px,94vw);border:1px solid var(--bd);border-radius:20px;background:var(--card);color:var(--tx);padding:22px}dialog::backdrop{background:#000b}
 .x{float:right;font-size:22px;background:none;border:0;color:#fff;cursor:pointer}
 @media(max-width:760px){nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#050506;padding:8px 4vw 16px;border-bottom:1px solid var(--bd)}nav.open{display:flex}nav a{padding:12px 0}.burger{display:block;margin-left:auto}header{gap:14px}header .pill{padding:8px 16px}
-.pt .hm{display:none}.pt{min-width:0}.profile-sort{margin-left:0}.rock,.logo3d{opacity:.35}.rock{left:5%;width:90vw}.logo3d{--lw:75vw;top:42%;right:-10vw}.hero h1{letter-spacing:-3px}.glass{flex-wrap:wrap}}
+.pt .hm{display:none}.pt{min-width:0}.profile-sort{margin-left:0}.rock,.logo3d{opacity:.35}.rock{left:5%;width:90vw}.logo3d{--lw:75vw;top:42%;right:-10vw}.hero h1{letter-spacing:-3px}}
 
 /* Miku easter egg */
 .miku-egg{position:fixed;right:2vw;bottom:0;z-index:200;width:min(44vw,260px);pointer-events:none;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.9,.25,1.15)}
@@ -178,12 +187,33 @@ const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const setOn=(sel,a,v)=>document.querySelectorAll(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset[a]===v));
 
 /* HOME */
+// Island shows only contests that have not started yet (never a live one) and counts down to the earliest.
+const nextContest=()=>(D.contests?.upcoming||[]).filter(c=>c.start>Date.now()).sort((a,b)=>a.start-b.start)[0];
+const pad2=n=>String(n).padStart(2,'0');
+function islandFields(){
+  const c=nextContest();if(!c)return{name:'No upcoming contests',meta:'check back soon',cd:'--'};
+  const t=Math.max(0,Math.floor((c.start-Date.now())/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60;
+  return{name:c.name,meta:NAME[c.p]+' · '+fmt(c.start),cd:(d?d+'d ':'')+pad2(h)+'h '+pad2(m)+'m '+pad2(sec)+'s'};
+}
+let ISLT;
+function islandInit(){
+  clearInterval(ISLT);
+  const set=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
+  const tick=()=>{if(!document.getElementById('isl')?.isConnected){clearInterval(ISLT);return}
+    const f=islandFields();set('islName',f.name);set('islMeta',f.meta);set('islCd',f.cd)};
+  ISLT=setInterval(tick,1000);
+}
 function home(){
   const top=D.members.filter(m=>m.group==='current').map(m=>({m,t:total(m)})).sort((a,b)=>b.t-a.t)[0];
-  const up=(D.contests?.upcoming||[])[0];
   return `<section class="hero">
-  <div class="rock"><a class="glass" href="#/contests" style="margin-bottom:-30px">
-    <span class="ic">📅</span><div><small>Upcoming Contest</small><b>${up?esc(up.name.length>24?up.name.slice(0,24)+'…':up.name):'None'}</b><small>${up?new Date(up.start).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):''}</small></div></a>
+  <div class="rock"><a class="isl" id="isl" href="#/contests" style="margin-bottom:-30px">
+      <div class="tbar"><i></i><i></i><i></i><span>codec@contests:~</span></div>
+      <div class="tbody">
+        <div class="ln"><span class="pr">$</span>next-contest --upcoming</div>
+        <div class="ln out" id="islName">${esc(islandFields().name)}</div>
+        <div class="ln out mu" id="islMeta">${esc(islandFields().meta)}</div>
+        <div class="ln" style="margin-top:6px"><span class="pr">$</span>countdown <span class="cd" id="islCd">${islandFields().cd}</span><i class="cur"></i></div>
+      </div></a>
     <div class="land"></div></div>
   <div class="ascii-logo logo3d" aria-hidden="true"><pre id="asciiOutput"></pre></div>
   <h1>CoDeC</h1><p class="tag">CoDeC isn’t just a coding club.<br>It’s a club of <b>problem solvers.</b></p>
@@ -387,7 +417,7 @@ function route(){
   else if(r==='profiles'){a.innerHTML=prPage();prInit()}
   else if(r==='profile'){a.innerHTML=profile(+arg);profInit(+arg)}
   else if(r==='about')a.innerHTML=about();
-  else{a.innerHTML=home();typer();asciiInit()}
+  else{a.innerHTML=home();typer();asciiInit();islandInit()}
 }
 addEventListener('hashchange',route);
 // Load computed ratings/activity from data.json, then overlay member order and
