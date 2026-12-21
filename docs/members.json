@@ -236,9 +236,12 @@
     "designation": "Member"
   },
   {
-    "name": "Shivam Shirsat",
+     "name": "Shivam Shirsat",
     "group": "old",
-    "handles": {},
+    "handles": {
+      "cf": "shivam19812",
+      "lc": "Shivam1981"
+    },
     "designation": "Member"
   },
   {
